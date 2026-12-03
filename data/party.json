@@ -2,13 +2,13 @@
  "current_location": {
   "description": "Where the party is right now. Update this after each session. Shown as the blue dot, and offered as 'Current location' in directions.",
   "at": [
-   -0.195845,
-   0.157057
+   -0.1772,
+   0.1975
   ],
-  "radius_km": 15,
-  "note": "Camped on the main road with Valron's caravan and Dion, after two days travelling south together: one more night before Green Rock Farm (end of session 5)."
+  "radius_km": 5,
+  "note": "In the Lumber Clearing, half a day into the forest from Oakville, as three ogres break through the trees (end of session 6)."
  },
- "members_description": "The characters (official spellings: reference/players/PARTY.md). Each has a summary, a story (one line per thing they did, with the session it happened in) and places that matter to them (shown on the place's page too). Write only what the session notes say, and only what is particular to that character. inactive: true for characters no longer played (listed last, greyed out). portrait: an image in public/party/ (e.g. \"party/golgamutt.webp\"), or null for the coloured initial. Sessions list who was there in their header: 'party: Storvald, Botox, …'.",
+ "members_description": "The characters (official spellings: reference/players/PARTY.md). Each has a summary (a short paragraph: who they are and what drives them, from the notes), a story (one line per thing they did, with the session it happened in) and places that matter to them (shown on the place's page too). Write only what the session notes say, and only what is particular to that character. inactive: true for characters no longer played (listed last, greyed out). portrait: an image in public/party/ (e.g. \"party/golgamutt.webp\"), or null for the coloured initial. Sessions list who was there in their header: 'party: Storvald, Botox, …'.",
  "members": [
   {
    "id": "storvald",
@@ -18,7 +18,7 @@
    "class": "Barbarian",
    "color": "#c62828",
    "portrait": null,
-   "summary": "An orc barbarian with a greataxe, usually first into a fight, and often on the wrong end of the party's own spells and arrows.",
+   "summary": "An orc barbarian with a greataxe and the gnoll lord's bone whip, usually first into a fight, and often on the wrong end of the party's own spells and arrows. Three years in the citadel guard gave him close friends in the barracks, Curtis among them, and a taste for the status quo: he sees the cult for what it is, and wanted to go straight back and warn the Emerald Citadel. Not much of a liar, but a natural salesman for Roslow's radishes, and happy to look the other way for a cut of Lob's moonsugar deals.",
    "story": [
     {
      "session": 2,
@@ -97,6 +97,10 @@
     {
      "id": "event-black-robed-caravan",
      "why": "Challenged the leader's story."
+    },
+    {
+     "id": "place-community-meeting-hall",
+     "why": "Handed out Roslow's radishes at Clover's show."
     }
    ]
   },
@@ -108,7 +112,7 @@
    "class": "Cleric",
    "color": "#546e7a",
    "portrait": null,
-   "summary": "A warforged cleric whose first act in the story was cracking Dion on the head with a shovel, and who has pushed to go after Dion ever since.",
+   "summary": "A warforged cleric whose first act in the story was cracking Dion on the head with a shovel, and who has pushed to go after Dion ever since. He is happy with the world the churches have built, with its peace and very little conflict, but not with the exiles to the Scorched Lands. To him the cult is evil, and the world should be fixed from within, without destroying everything. It was Botox who told the high priests the whole story, and handed over Valron's mask.",
    "story": [
     {
      "session": 1,
@@ -194,7 +198,7 @@
    "class": "Bard",
    "color": "#d81b60",
    "portrait": "party/clover.webp",
-   "summary": "A fairy bard who became the toast of the Emerald Citadel, and nearly spent her way through it.",
+   "summary": "A fairy bard who became the toast of the Emerald Citadel, and nearly spent her way through it, picking up a moonsugar habit along the way. She has always questioned the world around her, and after seeing Dion's red magic she wants to see it for herself and make up her own mind. A convincing liar to the cult, a terrible one in sign language, and, it turns out, a cartophile. She said goodbye to the city with a big farewell show at the Community Meeting Hall, and resisted her old dealer in the crowd.",
    "story": [
     {
      "session": 2,
@@ -253,6 +257,10 @@
     {
      "id": "event-black-robed-caravan",
      "why": "Rode the cart and found Dion."
+    },
+    {
+     "id": "place-community-meeting-hall",
+     "why": "Put on her farewell show."
     }
    ]
   },
@@ -265,7 +273,7 @@
    "color": "#2e7d32",
    "portrait": null,
    "inactive": true,
-   "summary": "",
+   "summary": "A gnome druid of the commune, who was there on the night Dion was taken.",
    "story": [],
    "places": []
   },
@@ -277,7 +285,7 @@
    "class": "Warlock",
    "color": "#6a1b9a",
    "portrait": null,
-   "summary": "An orc warlock turned best-selling author, once a shipwrecked deckhand, whose Eldritch Blasts keep finding Storvald.",
+   "summary": "An orc warlock turned best-selling author, whose Eldritch Blasts keep finding Storvald. Once a shipwrecked deckhand who saw a sunken city in the southern sea, he has researched it ever since, and has found holes in the libraries and the histories. The church has been good to him, though, and with his picture on the back of his book he is far too well known to hide if he went against it.",
    "story": [
     {
      "session": 2,
@@ -352,7 +360,7 @@
    "color": "#00838f",
    "portrait": null,
    "inactive": true,
-   "summary": "A high elf ranger and tracker, keen to chase Dion from the very start, who stayed with Dion and the cult when the party turned back.",
+   "summary": "A high elf ranger and tracker, keen to chase Dion from the very start, and dangerous to friend and foe when woken suddenly. After 600 years believing in the church and seeing it do good, he doesn't believe the cult at all. But he couldn't lose Dion again: when the party turned back, he stayed with Dion and the cult's caravan, and Dion was thrilled.",
    "story": [
     {
      "session": 2,
@@ -431,7 +439,7 @@
    "class": "Ranger",
    "color": "#ef6c00",
    "portrait": null,
-   "summary": "An orc ranger who identifies as a goblin, with a sharp eye for danger and for lies.",
+   "summary": "An orc ranger who identifies as a goblin, with a sharp eye for danger and for lies, and a goat he can summon and attack through. He saw through the caravan leader's story, keeps the party fed on the road, and is the first to read what made the tracks.",
    "story": [
     {
      "session": 2,
@@ -474,6 +482,10 @@
     {
      "id": "event-black-robed-caravan",
      "why": "Saw through the leader's lie."
+    },
+    {
+     "id": "event-ogre-clearing",
+     "why": "Read the ogre tracks."
     }
    ]
   },
@@ -485,7 +497,7 @@
    "class": "Wizard",
    "color": "#5d4037",
    "portrait": null,
-   "summary": "An autognome wizard with an eye for what others miss: the letter on Allister's body, and the note in Jimothy's room.",
+   "summary": "An autognome wizard with an eye for what others miss: the letter on Allister's body, and the note in Jimothy's room. He was found in the woods by the commune and repaired. When the party had to choose, he wanted to hear more first, and was keen to go north.",
    "story": [
     {
      "session": 2,
@@ -565,7 +577,7 @@
    "class": "Warlock",
    "color": "#827717",
    "portrait": null,
-   "summary": "A gnome warlock with an eye for a good deal.",
+   "summary": "A gnome warlock with an eye for a good deal, who once bargained with the temple to send the party after Dion instead of the guards. It was his Mage Hand that sent the cult's cart bolting.",
    "story": [
     {
      "session": 2,
@@ -603,7 +615,7 @@
    "class": "Paladin",
    "color": "#b8860b",
    "portrait": null,
-   "summary": "A half-elf paladin the party met in the Emerald Citadel, and Storvald's close friend from the barracks.",
+   "summary": "A half-elf paladin the party met in the Emerald Citadel, and Storvald's close friend from the barracks. His religious beliefs are very strong: when the party had to choose, he wanted to go back and tell the church everything.",
    "story": [
     {
      "session": 4,
@@ -637,7 +649,7 @@
    "class": "Rogue",
    "color": "#3949ab",
    "portrait": null,
-   "summary": "A seven-year-old human rogue: an orphan who never had a name, and Clover's old moonsugar dealer.",
+   "summary": "A seven-year-old human rogue: an orphan who never had a name, and Clover's old moonsugar dealer. The party named him Lob, for little orphan boy, and he joined them as they left the Emerald Citadel. He hasn't stopped dealing, and has already cut Storvald in.",
    "story": [
     {
      "session": 6,
@@ -652,6 +664,10 @@
     {
      "id": "place-emerald-citadel",
      "why": "Dealt moonsugar here."
+    },
+    {
+     "id": "place-community-meeting-hall",
+     "why": "Sold moonsugar at Clover's show."
     }
    ]
   }

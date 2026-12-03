@@ -20,6 +20,22 @@
   {
    "type": "Feature",
    "properties": {
+    "id": "label-emerald-forest",
+    "name": "Emerald Forest",
+    "kind": "region",
+    "minzoom": 1
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -0.255,
+     0.215
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
     "id": "label-vaelthorn",
     "name": "Vaelthorn",
     "kind": "province",

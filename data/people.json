@@ -393,7 +393,10 @@
    "see": [
     "log-jammed"
    ],
-   "first": 6
+   "first": 6,
+   "places": [
+    "event-ogre-clearing"
+   ]
   }
  ]
 }

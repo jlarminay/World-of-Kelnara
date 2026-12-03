@@ -1,10 +1,10 @@
 <script setup lang="ts">
-// One Glossary or People entry: its text, related entries and places, and the sessions that mention it.
+// One Glossary, People or Side quests entry (side quests show their status as a coloured pill): its text, related entries and places, and the sessions that mention it.
 import { computed } from 'vue'
 import LinkedText from './LinkedText.vue'
 import { ArrowLeft, ScrollText } from 'lucide-vue-next'
 import { Separator } from '@/components/ui/separator'
-import { LORE_INFO, LORE_TITLE, loreById } from '@/world/lore'
+import { LORE_INFO, LORE_TITLE, loreById, loreSub, statusPill } from '@/world/lore'
 import { sessionsMentioning } from '@/world/sessions'
 import { categoryOf, type Category } from '@/world/categories'
 import { placeById, selectLore, selectPlace, selectSession, store } from '@/state/store'
@@ -22,7 +22,7 @@ const inSessions = computed(() => sessionsMentioning(props.id))
 type Link = { id: string; name: string; sub: string; cat: Category; open: () => void }
 function link(id: string): Link | null {
   const other = loreById(id)
-  if (other) return { id, name: other.name, sub: other.category, cat: LORE_INFO[other.kind], open: () => selectLore(id) }
+  if (other) return { id, name: other.name, sub: loreSub(other), cat: LORE_INFO[other.kind], open: () => selectLore(id) }
   const place = placeById.value.get(id)
   if (place) {
     const cat = categoryOf(place.properties)
@@ -30,8 +30,8 @@ function link(id: string): Link | null {
   }
   return null
 }
-const places = computed(() => (e.value?.places ?? []).map(link).filter((l): l is Link => !!l))
-const see = computed(() => (e.value?.see ?? []).filter((id) => !e.value?.places?.includes(id)).map(link).filter((l): l is Link => !!l))
+/** "See more": its places first, then related entries, each once. */
+const more = computed(() => [...new Set([...(e.value?.places ?? []), ...(e.value?.see ?? [])])].map(link).filter((l): l is Link => !!l))
 </script>
 
 <template>
@@ -42,7 +42,8 @@ const see = computed(() => (e.value?.see ?? []).filter((id) => !e.value?.places?
         <ArrowLeft class="size-4" />{{ LORE_TITLE[e.kind] }}
       </button>
       <h1 class="text-[22px] leading-7">{{ e.name }}</h1>
-      <p class="mt-1 text-sm text-muted-foreground">{{ e.category }}</p>
+      <span v-if="statusPill(e)" class="mt-2 inline-block rounded-full px-2.5 py-0.5 text-xs font-medium" :class="statusPill(e)">{{ e.category }}</span>
+      <p v-else class="mt-1 text-sm text-muted-foreground">{{ e.category }}</p>
     </div>
     <Separator />
 
@@ -64,7 +65,7 @@ const see = computed(() => (e.value?.see ?? []).filter((id) => !e.value?.places?
       </ul>
     </template>
 
-    <template v-for="block in [{ title: 'Places', rows: places }, { title: 'See also', rows: see }]" :key="block.title">
+    <template v-for="block in [{ title: 'See more', rows: more }]" :key="block.title">
       <template v-if="block.rows.length">
         <Separator />
         <section class="py-4">

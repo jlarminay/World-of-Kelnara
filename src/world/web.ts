@@ -10,7 +10,7 @@ import journeyData from '../../data/journey.json'
 import { store, type Selection } from '@/state/store'
 import { layers, type LayerName } from './data'
 import { categoryOf, FEATURE_INFO, MEMBER_INFO, SESSION_INFO, type Category } from './categories'
-import { lore, LORE_INFO, loreById } from './lore'
+import { allLore, LORE_INFO, loreById } from './lore'
 import { members } from './party'
 import { sessions } from './sessions'
 import { targetsIn, type Target } from './links'
@@ -59,6 +59,7 @@ export const WEB_GROUPS = [
   { id: 'member', label: 'Party' },
   { id: 'people', label: 'People' },
   { id: 'glossary', label: 'Glossary' },
+  { id: 'quests', label: 'Side quests' },
   { id: 'place', label: 'Places' },
   { id: 'feature', label: 'Map features' },
 ] as const
@@ -76,7 +77,7 @@ export function buildWeb() {
   const nodes = new Map<string, WebNode>()
   const add = (n: Omit<WebNode, 'degree' | 'first' | 'group'> & { first?: number }) => {
     const kind = n.id.split(':')[0]
-    const group = (kind === 'lore' ? (n.category === LORE_INFO.people ? 'people' : 'glossary') : kind) as WebGroup
+    const group = (kind === 'lore' ? (n.category === LORE_INFO.people ? 'people' : n.category === LORE_INFO.quests ? 'quests' : 'glossary') : kind) as WebGroup
     nodes.set(n.id, { degree: 0, ...n, group, first: n.first ?? Infinity })
   }
 
@@ -86,7 +87,7 @@ export function buildWeb() {
     const cat = categoryOf(p)
     add({ id: `place:${p.id}`, name: p.name, sub: cat.label, category: cat, selection: { type: 'place', id: p.id } })
   }
-  for (const e of [...lore.glossary, ...lore.people])
+  for (const e of allLore)
     add({ id: `lore:${e.id}`, name: e.name, sub: `${LORE_INFO[e.kind].label} · ${e.category}`, category: LORE_INFO[e.kind], selection: { type: 'lore', id: e.id }, first: e.first })
   for (const m of members)
     add({ id: `member:${m.id}`, name: m.name, sub: `${m.race} ${m.class}`, category: { ...MEMBER_INFO, color: m.color }, member: { letter: m.name[0], portrait: m.portrait, badge: CLASS_ICON[m.class] }, selection: { type: 'member', id: m.id } })
@@ -129,11 +130,12 @@ export function buildWeb() {
     }
   for (const m of members) {
     const id = `member:${m.id}`
-    mentions(id, m.summary)
+    // the summary is rewritten as the story grows, so its links count from the character's latest session
+    mentions(id, m.summary, Math.max(0, ...m.story.map((e) => e.session)))
     for (const e of m.story) mentions(id, e.text, e.session)
     for (const p of m.places) connect(id, `place:${p.id}`)
   }
-  for (const e of [...lore.glossary, ...lore.people]) {
+  for (const e of allLore) {
     const id = `lore:${e.id}`
     mentions(id, e.text)
     for (const x of [...(e.see ?? []), ...(e.places ?? [])]) connect(id, fromDataId(x))

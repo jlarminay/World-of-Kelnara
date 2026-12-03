@@ -1,0 +1,34 @@
+{
+ "description": "Side quests the party have taken on. Same fields as people.json; category is the quest's status (Ongoing, Completed or Failed), and the Side quests page groups them under it in the order statuses first appear here. places: where the quest happens (listed on those places' pages). Write only what the session notes say.",
+ "entries": [
+  {
+   "id": "log-jammed",
+   "name": "Log Jammed",
+   "category": "Ongoing",
+   "text": "Oakville's loggers can't work one of their areas, half a day's travel into the forest: something large is encroaching on it, marking its territory, and has bludgeoned villagers and broken their bones. They sent word to the citadel, but nobody came. The party offered to help.",
+   "see": [
+    "ogres"
+   ],
+   "first": 6,
+   "places": [
+    "place-oakville",
+    "event-ogre-clearing"
+   ]
+  },
+  {
+   "id": "radish-me-lover",
+   "name": "Radish Me Lover",
+   "category": "Failed",
+   "text": "Jimothy's side quest, from the crumpled love note to Roslow found in his room at Green Rock Farm.\n\nFailed: when the party came back past Green Rock, Jimothy had hanged himself from the signpost, too depressed by hearing that Roslow was doing great.",
+   "see": [
+    "jimothy",
+    "roslow"
+   ],
+   "first": 4,
+   "places": [
+    "farm-jimothys-radishes",
+    "farm-roslows-radishes"
+   ]
+  }
+ ]
+}

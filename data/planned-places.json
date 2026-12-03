@@ -1,44 +1,4 @@
 {
  "note": "Places from the session notes that are not on the map yet. Same fields as places.geojson, plus 'where' (from the notes) instead of coordinates. Not loaded by the app.",
- "places": [
-  {
-   "id": "place-oakville",
-   "name": "Oakville",
-   "rank": "town",
-   "kind": "town",
-   "province": "Eldravane",
-   "description": "A logging town on the edge of the Emerald Woods, where the road north splits.",
-   "details": "The party reached it on the ninth day out of the Emerald Citadel with Worf's caravan, about 230 km on from Green Rock Farm. Here the road splits: one way continues to the Northern Outpost, and the other is signposted towards Dollingr Port. Something has been encroaching on one of their logging areas. Side quest: Log Jammed.",
-   "where": "On the road north, about 230 km past Green Rock Farm (nine days' caravan travel from the Emerald Citadel), on the edge of the Emerald Woods, at a fork: one road on to the Northern Outpost, one to Dollingr Port."
-  },
-  {
-   "id": "event-ogre-clearing",
-   "name": "The ogre clearing",
-   "rank": "event",
-   "kind": "event",
-   "province": "Eldravane",
-   "description": "One of Oakville's logging areas, where three ogres broke through the trees at the party.",
-   "details": "Very large footprints, branches broken as high as eight feet, and abandoned logging tools. There is likely a den nearby.",
-   "where": "Half a day's travel into the forest from Oakville."
-  },
-  {
-   "id": "place-old-mines",
-   "name": "Old Mines",
-   "rank": "poi",
-   "kind": "mine",
-   "province": "Vaelthorn",
-   "description": "Where Valron's caravan came from, and the way to Xezus.",
-   "where": "Almost directly north of the Northern Outpost, close to the mountain peak. Probably replaces or moves the rumored Xezus's Mountain pin and its dotted path."
-  },
-  {
-   "id": "place-community-meeting-hall",
-   "name": "Community Meeting Hall",
-   "rank": "poi",
-   "kind": "hall",
-   "province": "Eldravane",
-   "parent": "place-emerald-citadel",
-   "description": "Where Clover put on her farewell show.",
-   "where": "In the Emerald Citadel; exact spot unknown."
-  }
- ]
+ "places": []
 }

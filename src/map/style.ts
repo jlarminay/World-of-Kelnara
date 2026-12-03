@@ -97,6 +97,9 @@ export function buildStyle(): StyleSpecification {
     // ---- hand-drawn city areas, walls and farmland (data/areas.geojson) ----
     { id: 'area-farmland', type: 'fill', source: 'areas', minzoom: z(1.5), filter: ['==', ['get', 'kind'], 'farmland'],
       paint: { 'fill-color': C.fields[0], 'fill-opacity': ramp([z(1.5), 0], [z(2.5), 1]) } },
+    // the Abyss: a bottomless black hole in front of the Tree of Life
+    { id: 'area-abyss', type: 'fill', source: 'areas', minzoom: z(3), filter: ['==', ['get', 'kind'], 'abyss'],
+      paint: { 'fill-color': '#0b0b0d', 'fill-outline-color': '#3c2a1e' } },
     { id: 'area-urban', type: 'fill', source: 'areas', minzoom: z(1), filter: ['==', ['get', 'kind'], 'urban'],
       paint: { 'fill-color': C.urban, 'fill-opacity': ramp([z(1), 0], [z(2), 1]) } },
     { id: 'area-wall', type: 'line', source: 'areas', minzoom: z(2.5), filter: ['==', ['get', 'kind'], 'wall'], layout: { 'line-cap': 'round' },
@@ -236,7 +239,7 @@ export function buildStyle(): StyleSpecification {
       paint: { 'text-color': C.textFaint, 'text-halo-color': C.halo, 'text-halo-width': 1.5 } },
     { id: 'label-region', type: 'symbol', source: 'labels', minzoom: z(0.5), maxzoom: z(5), filter: ['all', ['==', ['get', 'kind'], 'region'], atLevel],
       layout: { 'text-field': ['get', 'name'], 'text-font': FONT.italic, 'text-size': ramp([z(1), 12], [z(4), 15]), 'text-letter-spacing': 0.08 },
-      paint: { 'text-color': ['match', ['get', 'name'], 'Emerald Woods', '#2d7a3a', 'Steel Spine Mountains', '#8d6e63', 'Snow Capped Mountains', '#8d6e63', C.textMuted],
+      paint: { 'text-color': ['match', ['get', 'name'], 'Emerald Woods', '#2d7a3a', 'Emerald Forest', '#2d7a3a', 'Steel Spine Mountains', '#8d6e63', 'Snow Capped Mountains', '#8d6e63', C.textMuted],
         'text-halo-color': C.halo, 'text-halo-width': 1.5 } },
     { id: 'label-river', type: 'symbol', source: 'rivers', minzoom: z(2), filter: ['has', 'name'],
       layout: { 'symbol-placement': 'line', 'text-field': ['get', 'name'], 'text-font': FONT.italic, 'text-size': ramp([z(2), 11], [z(6), 14]),

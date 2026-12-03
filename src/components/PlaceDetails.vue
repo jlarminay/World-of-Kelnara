@@ -5,12 +5,13 @@ import { Share2, LocateFixed, Layers, MapPin, Info, Building2, CalendarDays, Scr
 import { Separator } from '@/components/ui/separator'
 import { Badge } from '@/components/ui/badge'
 import { categoryOf } from '@/world/categories'
+import { shownFrom } from '@/world/events'
 import { distanceKm, formatKm, levelToZoom } from '@/world/coords'
 import { ancestorsOf, childrenOf, openDirections, placeById, selectLore, selectMember, selectPlace, selectSession, store } from '@/state/store'
 import { sessionsMentioning } from '@/world/sessions'
 import { sessionsVisiting } from '@/world/journey'
 import { membersAt } from '@/world/party'
-import { LORE_INFO, peopleAt } from '@/world/lore'
+import { LORE_INFO, loreAt, loreSub } from '@/world/lore'
 import Avatar from './Avatar.vue'
 import { flyToPlace } from '@/map/controller'
 import LucideIcon from './LucideIcon.vue'
@@ -48,8 +49,8 @@ const whenParts = computed(() => (p.value?.when ?? '').split(/(Session \d+)/).fi
 const whenNamesSession = computed(() => whenParts.value.some((x) => x.n))
 /** Characters this place matters to (data/party.json), and why. */
 const people = computed(() => membersAt(props.id).map((m) => ({ m, why: m.places.find((p) => p.id === props.id)!.why })))
-/** People (data/people.json) linked to this place. */
-const npcs = computed(() => peopleAt(props.id))
+/** People, side quests and glossary words linked to this place: the "See more" section. */
+const related = computed(() => loreAt(props.id))
 const directions = () => openDirections('to', props.id)
 function go(id: string) {
   selectPlace(id)
@@ -100,7 +101,7 @@ const share = () => navigator.clipboard?.writeText(location.href)
       </li>
       <li class="flex items-center gap-6 px-6 py-3"><MapPin class="size-5 text-primary" />{{ coords }}</li>
       <li v-if="FEATURES.detailLevel" class="flex items-center gap-6 px-6 py-3">
-        <Layers class="size-5 text-primary" />Shown from zoom {{ levelToZoom(p.minzoom) }} (detail level {{ p.minzoom }})
+        <Layers class="size-5 text-primary" />Shown from zoom {{ levelToZoom(shownFrom(p)) }} (detail level {{ shownFrom(p) }})
       </li>
       <li v-if="p.when" class="flex items-center gap-6 px-6 py-3">
         <CalendarDays class="size-5 shrink-0 text-primary" />
@@ -155,20 +156,20 @@ const share = () => navigator.clipboard?.writeText(location.href)
       </section>
     </template>
 
-    <template v-if="npcs.length">
+    <template v-if="related.length">
       <Separator />
       <section class="py-4">
-        <h2 class="mb-1 px-6 text-base font-medium">People</h2>
+        <h2 class="mb-1 px-6 text-base font-medium">See more</h2>
         <button
-          v-for="n in npcs" :key="n.id"
+          v-for="n in related" :key="n.id"
           class="flex w-full items-center gap-4 px-6 py-2.5 text-left hover:bg-black/[.03]" @click="selectLore(n.id)"
         >
-          <span class="grid size-8 shrink-0 place-items-center rounded-full bg-muted" :style="{ color: LORE_INFO.people.color }">
-            <LucideIcon :icon="LORE_INFO.people.icon" :size="16" />
+          <span class="grid size-8 shrink-0 place-items-center rounded-full bg-muted" :style="{ color: LORE_INFO[n.kind].color }">
+            <LucideIcon :icon="LORE_INFO[n.kind].icon" :size="16" />
           </span>
           <span class="min-w-0">
             <span class="block text-sm">{{ n.name }}</span>
-            <span class="block text-xs text-muted-foreground">{{ n.category }}</span>
+            <span class="block text-xs text-muted-foreground">{{ loreSub(n) }}</span>
           </span>
         </button>
       </section>

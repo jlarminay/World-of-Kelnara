@@ -54,14 +54,14 @@
    "id": "xezus",
    "name": "Xezus",
    "category": "Gods and faith",
-   "text": "Worshipped by the gnolls of the cave and by Valron's cult. The masked man found the gnolls in their cave and taught them about Xezus and their own power, and they bore its sign, the horned skull. The high priests of the Emerald Citadel were taken aback to hear of another deity.\n\nAccording to Dion, Xezus is not a god at all: he is a massive, unknown creature as old as the dragons, not in any traditional teaching. A foundation-shaking entity of fire and earth from the era of dragons, who can share endless wisdom from his time here. Every member of the cult has met him.\n\nPast the Northern Outpost, a secret path leads north through the forest and into the mountains to reach him.\n\nThe way to him is by the Old Mines, almost directly north of the Northern Outpost, close to the mountain peak. He is incredibly old and powerful, with a very short temper: the cult warned the party to accept everything he says, and not to argue, or he will kill them out of anger.",
+   "text": "Worshipped by the gnolls of the cave and by Valron's cult. The masked man found the gnolls in their cave and taught them about Xezus and their own power, and they bore its sign, the horned skull. The high priests of the Emerald Citadel were taken aback to hear of another deity.\n\nAccording to Dion, Xezus is not a god at all: he is a massive, unknown creature as old as the dragons, not in any traditional teaching. A foundation-shaking entity of fire and earth from the era of dragons, who can share endless wisdom from his time here. Every member of the cult has met him.\n\nPast the Northern Outpost, a secret path leads north through the forest and into the mountains to reach him.\n\nDion told the party the way to him, and marked it on their maps: the Old Mines, almost directly north of the Northern Outpost, close to the mountain peak. Nobody knows for sure he is there, but he is assumed to be. He is incredibly old and powerful, with a very short temper: the cult warned the party to accept everything he says, and not to argue, or he will kill them out of anger.",
    "see": [
     "cult-of-xezus",
     "horned-skull",
     "masked-man",
     "place-gnoll-cave",
     "place-northern-outpost",
-    "rumored-xezus",
+    "place-old-mines",
     "valrons-mask"
    ],
    "first": 3
@@ -325,28 +325,6 @@
    "name": "Messages between the citadels",
    "category": "History and lore",
    "text": "In the capital and the major outposts there is magic that allows very quick messages, and limited teleportation, between them.",
-   "first": 6
-  },
-  {
-   "id": "radish-me-lover",
-   "name": "Radish Me Lover",
-   "category": "Side quests",
-   "text": "Jimothy's side quest, from the crumpled love note to Roslow found in his room at Green Rock Farm.\n\nFailed: when the party came back past Green Rock, Jimothy had hanged himself from the signpost, too depressed by hearing that Roslow was doing great.",
-   "see": [
-    "jimothy",
-    "roslow",
-    "farm-jimothys-radishes"
-   ],
-   "first": 4
-  },
-  {
-   "id": "log-jammed",
-   "name": "Log Jammed",
-   "category": "Side quests",
-   "text": "Oakville's loggers can't work one of their areas, half a day's travel into the forest: something large is encroaching on it, marking its territory, and has bludgeoned villagers and broken their bones. They sent word to the citadel, but nobody came. The party offered to help.",
-   "see": [
-    "ogres"
-   ],
    "first": 6
   }
  ]

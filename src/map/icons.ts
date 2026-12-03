@@ -1,6 +1,6 @@
-// Map images (POI pins, settlement dots) are drawn on canvas at startup, so no sprite sheet is needed.
+// Map images (POI pins, city dots, town badges) are drawn on canvas at startup, so no sprite sheet is needed.
 import type { IconNode } from 'lucide'
-import { KINDS } from '@/world/categories'
+import { KINDS, TOWN_INFO } from '@/world/categories'
 
 const PR = 2 // pixel ratio the images are drawn at
 
@@ -29,8 +29,8 @@ function canvas(size: number) {
 }
 
 /** Google-style POI badge: coloured circle, white outline, white glyph. */
-async function pin(color: string, icon: IconNode) {
-  const size = 24
+async function pin(color: string, icon: IconNode, size = 24) {
+  const g = Math.round(size * 0.54)
   const { ctx } = canvas(size)
   ctx.beginPath()
   ctx.arc(size / 2, size / 2, size / 2 - 1.5, 0, Math.PI * 2)
@@ -42,8 +42,8 @@ async function pin(color: string, icon: IconNode) {
   ctx.lineWidth = 1.5
   ctx.strokeStyle = '#fff'
   ctx.stroke()
-  const glyph = await loadSvg(iconSvg(icon, '#fff', 13 * PR, 2.4))
-  ctx.drawImage(glyph, (size - 13) / 2, (size - 13) / 2, 13, 13)
+  const glyph = await loadSvg(iconSvg(icon, '#fff', g * PR, 2.4))
+  ctx.drawImage(glyph, (size - g) / 2, (size - g) / 2, g, g)
   return ctx.getImageData(0, 0, size * PR, size * PR)
 }
 
@@ -69,8 +69,9 @@ export async function buildImages() {
   const images: Record<string, ImageData> = {
     'dot-capital': dot(12, '#fff', '#3c4043', '#3c4043'),
     'dot-city': dot(9, '#fff', '#5f6368'),
-    'dot-town': dot(7, '#fff', '#80868b'),
   }
+  // towns and villages: a grey badge with houses, a touch smaller than a POI pin (24 px)
+  images['dot-town'] = await pin('#80868b', TOWN_INFO.icon, 22) // lighter on the map than in lists
   await Promise.all(Object.entries(KINDS).map(async ([kind, c]) => (images[`pin-${kind}`] = await pin(c.color, c.icon))))
   return { images, pixelRatio: PR }
 }

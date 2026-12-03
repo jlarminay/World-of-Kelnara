@@ -40,9 +40,13 @@ Speeds: walking 46 km/day on roads, 33 on trails, 39 off road (the legend's "1 d
 
 | Trip | Map | Sessions |
 |---|---|---|
-| Main Gate → Northern Outpost | 651 km, 14.2 days | "2 weeks to get there" |
+| Main Gate → Northern Outpost | 637 km, 13.9 days | "2 weeks to get there" |
+| Main Gate → Roslow's Radish Farm | 110 km, 2.4 days | "a few days" |
+| Roslow's Radish Farm → Green Rock Farm | 92 km, 2.0 days | "two more days" |
 | Green Rock Farm → black-robed caravan | 138 km, 3.0 days | "three days later" |
-| Main Gate → Roslow's Radish Farm | 111 km, 2.5 days | "a few days" |
+| Main Gate → Oakville | 414 km, 9.0 days | "we travel for 9 days" with the caravan (session 6) |
+| Green Rock Farm → Oakville | 214 km | "about 230 km" (session 6) |
+| Oakville → Lumber Clearing (trail) | 15 km, 0.4 days | "half a day's travel into the forest" (session 6) |
 | Commune → edge of Emerald Woods (shore trail) | 231 km, 7.0 days | 7 days out of the forest, then about a day to the city |
 | Main Gate → Commune (guides' shortcut) | 283 km, 7.9 days | "we travel 7 days back" with guides |
 
@@ -134,11 +138,14 @@ Removed in Nov 2026; all edits are made directly in `data/`. A future "dev overl
 - [x] **Party travel log**: Menu → Sessions shows each session's notes (`reference/sessions/*.md`, rendered as Markdown, with place names linked), and, while sessions are open, the map draws the party's trail from `data/journey.json` (all of it on the list, one session on its page) (legs follow the roads; dashed where cross-country and guessed). Place pages say which sessions they appear in. URL `#…/session/3`.
 - [x] **Party profiles**: Menu → Party, one page per character (summary, player, sessions attended, story by session, places), from `data/party.json` `members`. Coloured initials with a class badge until there are portraits (`portrait`: an image in `public/party/`). Linked from session pages ("Who was there"), place pages ("Party") and search. URL `#…/party/golgamutt`.
 - [x] **Glossary and People**: Menu → Glossary (gods, titles, lore) and Menu → People (NPCs), from `data/glossary.json` and `data/people.json`. Each entry has its own page (text, sessions it comes up in, related entries and places); people show on their places' pages; names and aliases in the session notes link to them. URL `#…/glossary/xezus`, `#…/people/allister`.
+- [x] **Side quests**: Menu → Side quests, from `data/quests.json`, grouped by status (Ongoing, Completed, Failed), with the status as a pill on each quest's page (Ongoing blue, Completed green, Failed red), with a target icon. Each quest has its own page and is listed on its places' pages. URL `#…/quests/log-jammed`.
 - [x] **Current location**: the blue dot and "Current location" in Directions (`data/party.json`).
 - [ ] Per-session "what's new" highlights.
 - [ ] Heimdall and other new lands as the world expands (widen `maxBounds` in `controller.ts`).
 - [ ] Places still to add from the notes: the Green Rock ruins next to Jimothy's farm (a `ruin` pin), and optionally the temple of Freya and the grand library as named spots in the Emerald Citadel.
-- [ ] Session 6 map work: place the entries in `data/planned-places.json` (Oakville, the ogre clearing, the Old Mines, the Community Meeting Hall), then the session 6 trail in `journey.json` and `current_location`. Roads: the fork at Oakville (one road on to the Northern Outpost, one to Dollingr Port), and the path from the Northern Outpost to the Old Mines. Text: Northern Outpost is being restocked and rebuilt (no longer "presumed lost"); Jimothy's grave at Green Rock Farm. Calibrate: Green Rock Farm → Oakville about 230 km; Emerald Citadel → Oakville nine days with the caravan.
+- [x] Session 6 map work: the road north redrawn from the Main Gate along the forest edge (Roslow's farm, Green Rock Farm and the caravan pin moved onto it at the distances in §2), and the highway to Unity Port redrawn on a more southern line, with the Dollingr Port branch leaving it further east. Oakville on the forest edge, the Lumber Clearing and its trail, the road from Oakville to Dollingr Port, the Old Mines (where Dion marked Xezus on our maps; the separate rumored Xezus's Mountain pin and path were folded into it) and the trail to them off the highway east of the Northern Outpost, the session 6 trail and current location.
+- [x] Community Meeting Hall in the Lower City; the forest north of the citadel named the Emerald Forest.
+- [x] Past events: `event` places the party didn't reach in the latest session (`data/journey.json`) only show from detail level 4 (`src/world/events.ts`), so the current session's events stand out.
 
 ### Phase 6: Deploy
 
@@ -197,7 +204,7 @@ Removed in Nov 2026; all edits are made directly in `data/`. A future "dev overl
 2. **Trail:** add `{ "session": <n>, "stops": [...] }` to `data/journey.json`. The session starts where the last one ended; list where the party went in order, as place ids, or `{ "at": [lng, lat], "label": "…", "approx": true }` for spots with no pin (add `"cross": true` if they went cross-country, not by road). New places go in `places.geojson` first.
 3. **Dot:** move `current_location` in `data/party.json` (`at`, `radius_km`, `note`) to the trail's last stop. In dev, the console warns if they disagree.
 4. **Profiles:** add a line to each character's `story` in `data/party.json` for what they did (`{ "session": <n>, "text": "…" }`), and any new `places`. Only what the notes say, and only what is particular to that character.
-5. **Glossary and People:** add new words to `data/glossary.json` and new characters to `data/people.json` (or extend existing entries). Add `aliases` for other spellings used in the notes (case-sensitive), so they link.
+5. **Glossary, People and Side quests:** add new words to `data/glossary.json`, new characters to `data/people.json` and side quests to `data/quests.json` (category = status: Ongoing, Completed or Failed; move a quest's category when it ends), or extend existing entries. Add `aliases` for other spellings used in the notes (case-sensitive), so they link.
 6. `npm run build` and check the session page, the trail, the profiles and any new entries.
 
 ## 9. Commands
