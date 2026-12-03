@@ -15,6 +15,7 @@ import Avatar from './Avatar.vue'
     <button
       v-for="m in members" :key="m.id"
       class="flex w-full items-center gap-4 border-b px-6 py-3 text-left hover:bg-black/[.03]"
+      :class="m.inactive && 'opacity-50 grayscale-[.6]'" :title="m.inactive ? 'No longer played' : undefined"
       @click="selectMember(m.id)"
     >
       <Avatar :member="m" :size="40" />

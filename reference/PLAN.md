@@ -138,6 +138,7 @@ Removed in Nov 2026; all edits are made directly in `data/`. A future "dev overl
 - [ ] Per-session "what's new" highlights.
 - [ ] Heimdall and other new lands as the world expands (widen `maxBounds` in `controller.ts`).
 - [ ] Places still to add from the notes: the Green Rock ruins next to Jimothy's farm (a `ruin` pin), and optionally the temple of Freya and the grand library as named spots in the Emerald Citadel.
+- [ ] Session 6 map work: place the entries in `data/planned-places.json` (Oakville, the ogre clearing, the Old Mines, the Community Meeting Hall), then the session 6 trail in `journey.json` and `current_location`. Roads: the fork at Oakville (one road on to the Northern Outpost, one to Dollingr Port), and the path from the Northern Outpost to the Old Mines. Text: Northern Outpost is being restocked and rebuilt (no longer "presumed lost"); Jimothy's grave at Green Rock Farm. Calibrate: Green Rock Farm → Oakville about 230 km; Emerald Citadel → Oakville nine days with the caravan.
 
 ### Phase 6: Deploy
 

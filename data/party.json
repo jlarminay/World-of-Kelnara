@@ -8,7 +8,7 @@
   "radius_km": 15,
   "note": "Camped on the main road with Valron's caravan and Dion, after two days travelling south together: one more night before Green Rock Farm (end of session 5)."
  },
- "members_description": "The characters (official spellings: reference/players/PARTY.md). Each has a summary, a story (one line per thing they did, with the session it happened in) and places that matter to them (shown on the place's page too). Write only what the session notes say, and only what is particular to that character. portrait: an image in public/party/ (e.g. \"party/golgamutt.webp\"), or null for the coloured initial. Sessions list who was there in their header: 'party: Storvald, Botox, …'.",
+ "members_description": "The characters (official spellings: reference/players/PARTY.md). Each has a summary, a story (one line per thing they did, with the session it happened in) and places that matter to them (shown on the place's page too). Write only what the session notes say, and only what is particular to that character. inactive: true for characters no longer played (listed last, greyed out). portrait: an image in public/party/ (e.g. \"party/golgamutt.webp\"), or null for the coloured initial. Sessions list who was there in their header: 'party: Storvald, Botox, …'.",
  "members": [
   {
    "id": "storvald",
@@ -71,6 +71,18 @@
     {
      "session": 5,
      "text": "Finally joined the REAL fighting, almost cut one man in two, and actually cut another in two."
+    },
+    {
+     "session": 6,
+     "text": "Rolled a poor Deception telling the high priests the party would go north after the cult's other band."
+    },
+    {
+     "session": 6,
+     "text": "Rolled a natural 20 to get into Clover's farewell show with a ton of Roslow's radishes, and handed them out to promote his farm."
+    },
+    {
+     "session": 6,
+     "text": "Tried to stop Lob selling moonsugar to a guard, but got cut in on the deal to look the other way. Then warned Worf he had a moonsugar user in his ranks."
     }
    ],
    "places": [
@@ -145,6 +157,14 @@
     {
      "session": 5,
      "text": "Heard muttering in the caravan, sensed a spell being cast, and warned everyone."
+    },
+    {
+     "session": 6,
+     "text": "Wanted to get away from the cult with what he knew and report to the Emerald Citadel: to fix the world from within, without destroying everything."
+    },
+    {
+     "session": 6,
+     "text": "Told the high priests the story, and gave them Valron's mask."
     }
    ],
    "places": [
@@ -211,6 +231,18 @@
     {
      "session": 5,
      "text": "Told Dion she was with him while signing to the party that something was off. Her hand gestures were TERRIBLE, and Dion called her out."
+    },
+    {
+     "session": 6,
+     "text": "Told the cult the party were going north, and rolled well: they believed her."
+    },
+    {
+     "session": 6,
+     "text": "Turned out to be a cartophile."
+    },
+    {
+     "session": 6,
+     "text": "Put on a big farewell show at the Community Meeting Hall, and resisted her old moonsugar dealer, who was there selling."
     }
    ],
    "places": [
@@ -232,6 +264,7 @@
    "class": "Druid",
    "color": "#2e7d32",
    "portrait": null,
+   "inactive": true,
    "summary": "",
    "story": [],
    "places": []
@@ -281,6 +314,10 @@
     {
      "session": 5,
      "text": "Was once a deckhand on a ship that sank in the southern sea, below Discoverer's Bay, and saw a sunken city there built in an architecture never seen before. He has researched it ever since, but no books or papers exist, and nobody seems to know anything."
+    },
+    {
+     "session": 6,
+     "text": "Has found holes in the libraries and the histories, and would have met Xezus, but only if Dion came too. Too well known to hide if he went against the church: his picture is on the back of his book."
     }
    ],
    "places": [
@@ -314,7 +351,8 @@
    "class": "Ranger",
    "color": "#00838f",
    "portrait": null,
-   "summary": "A high elf ranger and tracker, keen to chase Dion from the very start, and dangerous to friend and foe when woken suddenly.",
+   "inactive": true,
+   "summary": "A high elf ranger and tracker, keen to chase Dion from the very start, who stayed with Dion and the cult when the party turned back.",
    "story": [
     {
      "session": 2,
@@ -367,6 +405,10 @@
     {
      "session": 5,
      "text": "Used Disguise Self to look like a cultist who threatened him, and threatened him back in a mocking imitation. The cultist was shattered."
+    },
+    {
+     "session": 6,
+     "text": "Couldn't lose Dion again, so stayed with him and the cult's caravan when the party turned back. Dion was thrilled."
     }
    ],
    "places": [
@@ -410,6 +452,14 @@
     {
      "session": 5,
      "text": "Motioned for a distraction at the caravan, then summoned his goat and attacked through it, caving in a man's face: he now has a reverse goat face."
+    },
+    {
+     "session": 6,
+     "text": "Hunted nine days' worth of food on the road north."
+    },
+    {
+     "session": 6,
+     "text": "Identified the tracks in the clearing near Oakville as an ogre's, likely three of them."
     }
    ],
    "places": [
@@ -460,6 +510,10 @@
     {
      "session": 4,
      "text": "Poked around Jimothy's house and found a crumpled love note to Roslow."
+    },
+    {
+     "session": 6,
+     "text": "Was found in the woods by the commune, and repaired. Wanted to hear more before deciding, and to go north."
     }
    ],
    "places": [
@@ -558,6 +612,10 @@
     {
      "session": 5,
      "text": "Was run over, badly, by the bolting caravan cart."
+    },
+    {
+     "session": 6,
+     "text": "A paladin with very strong religious beliefs, wanted to go back and tell the church everything."
     }
    ],
    "places": [
@@ -568,6 +626,32 @@
     {
      "id": "event-black-robed-caravan",
      "why": "Run over by the cart."
+    }
+   ]
+  },
+  {
+   "id": "lob",
+   "name": "Lob",
+   "player": "Mat",
+   "race": "Human",
+   "class": "Rogue",
+   "color": "#3949ab",
+   "portrait": null,
+   "summary": "A seven-year-old human rogue: an orphan who never had a name, and Clover's old moonsugar dealer.",
+   "story": [
+    {
+     "session": 6,
+     "text": "Was selling moonsugar at Clover's farewell show. He never had a name, so the party called him Lob, for little orphan boy, and he joined them as they left."
+    },
+    {
+     "session": 6,
+     "text": "Sold moonsugar to a guard on the road north, and cut Storvald in on the deal."
+    }
+   ],
+   "places": [
+    {
+     "id": "place-emerald-citadel",
+     "why": "Dealt moonsugar here."
     }
    ]
   }

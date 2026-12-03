@@ -15,3 +15,6 @@ The players of the Kelnara campaign and their characters. These are the official
 | Amanda | Lunalia         | Eldarin                      | Druid     |
 | Aaron  | Dorlan          | Gnome                        | Warlock   |
 | Finn   | Curtis          | Half-elf                     | Paladin   |
+| Mat    | Lob             | Human                        | Rogue     |
+
+Olde left the party in session 6 to stay with Dion, and is now an NPC. From then on Mat plays Lob, a seven-year-old orphan the party named for "little orphan boy".

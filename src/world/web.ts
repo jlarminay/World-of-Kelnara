@@ -5,7 +5,7 @@
 // Each node and connection also knows the session it first appears in, for the "as of session N" slider
 // (0 = known from the map alone).
 import type { Feature } from 'geojson'
-import { Axe, BowArrow, Eye, Guitar, Leaf, ShieldHalf, Sun, WandSparkles, type IconNode } from 'lucide'
+import { Axe, BowArrow, Eye, Guitar, Leaf, ShieldHalf, Sun, WandSparkles, VenetianMask, type IconNode } from 'lucide'
 import journeyData from '../../data/journey.json'
 import { store, type Selection } from '@/state/store'
 import { layers, type LayerName } from './data'
@@ -48,7 +48,7 @@ export interface WebLink {
 
 /** The class badge on a party member's avatar (the same icons as Avatar.vue). */
 const CLASS_ICON: Record<string, IconNode> = {
-  Barbarian: Axe, Cleric: Sun, Bard: Guitar, Druid: Leaf, Warlock: Eye, Ranger: BowArrow, Wizard: WandSparkles, Paladin: ShieldHalf,
+  Barbarian: Axe, Cleric: Sun, Bard: Guitar, Druid: Leaf, Warlock: Eye, Ranger: BowArrow, Wizard: WandSparkles, Paladin: ShieldHalf, Rogue: VenetianMask,
 }
 
 const FEATURE_LAYERS: LayerName[] = ['provinces', 'forests', 'mountains', 'lakes', 'rivers', 'labels', 'areas']
