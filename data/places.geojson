@@ -170,10 +170,34 @@
   {
    "type": "Feature",
    "properties": {
+    "id": "place-community-meeting-hall",
+    "name": "Community Meeting Hall",
+    "rank": "poi",
+    "kind": "hall",
+    "province": "Eldravane",
+    "minzoom": 4,
+    "parent": "district-lower-city",
+    "aliases": [
+     "Community Hall"
+    ],
+    "description": "A meeting hall in the Lower City, where Clover put on her farewell show.",
+    "details": "The night before the party left the Emerald Citadel for the north, Clover put on a big farewell show here. Her old moonsugar dealer was in the crowd, selling and making money: a little orphan boy the party named Lob, who joined them the next morning. Meanwhile Storvald, on a natural 20, got in with a ton of Roslow's radishes and handed them out to promote his farm."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -0.250305,
+     0.129372
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
     "id": "place-tree-of-life",
     "name": "Tree of Life",
     "rank": "poi",
-    "kind": "landmark",
+    "kind": "tree",
     "province": "Scorched Lands",
     "minzoom": 2,
     "description": "The world's genesis: the tree the gods made, from which everything known to exist has sprung. The chromatic dragons burned it to a crisp.",
@@ -193,7 +217,7 @@
     "id": "place-the-abyss",
     "name": "The Abyss",
     "rank": "poi",
-    "kind": "chasm",
+    "kind": "abyss",
     "province": "Scorched Lands",
     "minzoom": 2,
     "aliases": [
@@ -235,7 +259,7 @@
     "id": "place-sunken-city",
     "name": "The Sunken City",
     "rank": "poi",
-    "kind": "ruin",
+    "kind": "sunken",
     "province": null,
     "minzoom": 2,
     "aliases": [
@@ -339,8 +363,8 @@
     "kind": "outpost",
     "province": "Eldravane",
     "minzoom": 2,
-    "description": "The Emerald Citadel's outpost on the road north, about two weeks' travel along the main road. Presumed lost: the caravan it detained got away.",
-    "details": "A crew from the citadel is stationed here. Three years after Dion was taken, they detained a caravan coming from the north because it raised concern: one of those travelling with it was said to resemble the Meruion.\n\nThat caravan was Valron's, carrying Dion, and the party met it on the road south, free, claiming it had passed through the outpost without issue. The party assume the outpost is no longer viable: everyone there is probably dead, or the whole outpost destroyed.\n\nPast the outpost, a secret path leads north through the forest into the mountains, to Xezus (rumored: shown as a dotted orange path). A highway runs east from the outpost."
+    "description": "The Emerald Citadel's outpost on the road north, about two weeks' travel along the main road. Feared lost after the caravan it detained got away; the citadel has sent Worf's caravan to restock and rebuild it.",
+    "details": "A crew from the citadel is stationed here. Three years after Dion was taken, they detained a caravan coming from the north because it raised concern: one of those travelling with it was said to resemble the Meruion.\n\nThat caravan was Valron's, carrying Dion, and the party met it on the road south, free, claiming it had passed through the outpost without issue. The party assume the outpost is no longer viable: everyone there is probably dead, or the whole outpost destroyed.\n\nThe high priests have since sent a new group north with Worf the dwarf, its captain and the outpost's captain to be, to restock and rebuild it.\n\nAlmost directly north of the outpost, through the forest and close to the mountain peak, are the Old Mines, where Xezus is assumed to be. A highway runs east from the outpost."
    },
    "geometry": {
     "type": "Point",
@@ -353,20 +377,43 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "rumored-xezus",
-    "name": "Xezus's Mountain",
-    "rank": "poi",
-    "kind": "rumored",
-    "province": "Vaelthorn",
-    "minzoom": 2,
-    "description": "Rumored: where Xezus can be found, according to Dion. The location is a rough guess.",
-    "details": "Dion told the party that Xezus can be reached by a secret path north past the Northern Outpost, through the forest and into the mountains. The cult of Xezus have all met him there.\n\nNobody in the party has been there. The pin and the dotted orange path to it are rough guesses."
+    "id": "place-oakville",
+    "name": "Oakville",
+    "rank": "town",
+    "kind": "town",
+    "province": "Eldravane",
+    "description": "A logging town on the edge of the Emerald Forest, where the road north splits.",
+    "details": "The party reached it on the ninth day out of the Emerald Citadel with Worf's caravan, about 230 km on from Green Rock Farm. Here the road splits: one way continues to the Northern Outpost, and the other is signposted towards Dollingr Port. Something has been encroaching on one of their logging areas. Side quest: Log Jammed.",
+    "minzoom": 2
    },
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -0.13586,
-     0.38265
+     -0.174058,
+     0.195727
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "place-old-mines",
+    "name": "Old Mines",
+    "rank": "poi",
+    "kind": "mine",
+    "province": "Vaelthorn",
+    "description": "Where Dion told the party to go to find Xezus, and marked on their maps. Xezus is assumed to be here.",
+    "minzoom": 2,
+    "details": "Dion told the party the way to Xezus, and marked it on their maps: the Old Mines, almost directly north of the Northern Outpost, close to the mountain peak. Nobody knows for sure that Xezus is here, but this is where the party were told to come, and he is assumed to be here. Valron's caravan came from the Old Mines, not from Olympus.\n\nNobody in the party has been here. The trail to it is roughly drawn.",
+    "aliases": [
+     "Xezus's Mountain"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -0.138,
+     0.36
     ]
    }
   },
@@ -567,7 +614,7 @@
     "id": "place-gnoll-cave",
     "name": "Gnoll Cave",
     "rank": "poi",
-    "kind": "cave",
+    "kind": "site",
     "province": "Eldravane",
     "description": "A gnoll den in a cave beneath a mound, where the masked man took Dion after the attack.",
     "details": "The cave sits under a mound with a small vent hole on top, opening onto a clearing. Inside, passages climb upward, and a boulder trap sits above a lower passage. The gnolls who lived here bore the horned skull, the sign of Xezus; the masked man found them in this den and taught them about Xezus and their own power.\n\nDeeper in is a throne-like chair made of bone, where Dion's twine pendant with the symbol of Freya was found hanging. Tracks of an adult and a halfling end in front of a wall near the throne, as if they left by dimension door.",
@@ -578,6 +625,27 @@
     "coordinates": [
      -0.27621,
      0.07346
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "place-owlbear-camp",
+    "name": "Owlbear Camp",
+    "rank": "poi",
+    "kind": "site",
+    "province": "Eldravane",
+    "minzoom": 3,
+    "when": "Session 3: the night after the gnoll cave",
+    "description": "Where the party camped for the night while following the surviving gnoll, and were attacked by an owlbear.",
+    "details": "Olde tracked the surviving gnoll from the cave into the night, and the party camped here. An owlbear attacked: Olde jumped up groggily with a pipe in his mouth, marked it, then shot Storvald in the backside, and later Captain Callan. Storvald stayed up with Relentless Endurance and cleaved the owlbear with his greataxe, Golgamutt hit Storvald with an Eldritch Blast, and Callan finished it off. The party long rested here and levelled up.\n\nWhere exactly is a guess."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -0.278,
+     0.0717
     ]
    }
   },
@@ -596,8 +664,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -0.218873,
-     0.12862
+     -0.221349,
+     0.137749
     ]
    }
   },
@@ -610,7 +678,7 @@
     "kind": "farm",
     "province": "Eldravane",
     "description": "Jimothy's radish farm, about twenty years old, on the road where the town of Green Rock once stood. He kept the old town's name in its memory.",
-    "details": "Around the farm are the ruins of Green Rock, a town about a hundred years old that stood on the road until it was destroyed. Jimothy named the farm after it in remembrance. Jimothy, a tall, slender man with blond hair, was raised there. When the village was attacked he was taken away with other survivors, and he later came back with his friend Roslow to start the farm. He sells radishes to local towns and passing travellers, since they travel well. A road runs south from the farm to the highway between the Emerald Citadel and Unity Port. His cooking is almost exactly like Roslow's: the same spices and the same preparation.\n\nThe house has three rooms: one with a couple of unused beds, one well decorated but not lived in lately, and Jimothy's own. In his room is a crumpled letter to Roslow confessing his love. Side quest: Radish Me Lover.",
+    "details": "Around the farm are the ruins of Green Rock, a town about a hundred years old that stood on the road until it was destroyed. Jimothy named the farm after it in remembrance. Jimothy, a tall, slender man with blond hair, was raised there. When the village was attacked he was taken away with other survivors, and he later came back with his friend Roslow to start the farm. He sells radishes to local towns and passing travellers, since they travel well. A road runs south from the farm to the highway between the Emerald Citadel and Unity Port. His cooking is almost exactly like Roslow's: the same spices and the same preparation.\n\nThe house has three rooms: one with a couple of unused beds, one well decorated but not lived in lately, and Jimothy's own. In his room is a crumpled letter to Roslow confessing his love. Side quest: Radish Me Lover.\n\nWhen the party came back past Green Rock, Jimothy was hanging from the Green Rock signpost: most likely suicide, after hearing that Roslow was doing great. They cut him down and buried him in the field with funeral rites, then looted his house. Side quest failed.",
     "minzoom": 2,
     "aliases": [
      "Green Rock"
@@ -619,8 +687,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -0.204238,
-     0.146198
+     -0.206696,
+     0.155804
     ]
    }
   },
@@ -682,8 +750,29 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -0.179535,
-     0.170121
+     -0.184495,
+     0.180115
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "event-ogre-clearing",
+    "name": "Lumber Clearing",
+    "rank": "poi",
+    "kind": "site",
+    "province": "Eldravane",
+    "description": "One of Oakville's logging areas, half a day's travel into the forest. Something has been encroaching on it, and three ogres broke through the trees at the party here.",
+    "details": "Very large footprints, branches broken as high as eight feet, and abandoned logging tools. There is likely a den nearby.",
+    "minzoom": 3,
+    "when": "Session 6: half a day into the forest from Oakville"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -0.1772,
+     0.1975
     ]
    }
   }

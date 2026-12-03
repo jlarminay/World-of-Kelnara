@@ -6,7 +6,7 @@ import type { RouteResult } from '@/routing'
 import { HERE } from '@/world/party'
 
 export type Selection = { type: 'place'; id: string } | { type: 'feature'; layer: LayerName; id: string } | { type: 'session'; n: number } | { type: 'member'; id: string } | { type: 'lore'; id: string }
-export type Panel = 'none' | 'menu' | 'results' | 'details' | 'directions' | 'sessions' | 'party' | 'glossary' | 'people'
+export type Panel = 'none' | 'menu' | 'results' | 'details' | 'directions' | 'sessions' | 'party' | 'glossary' | 'people' | 'quests'
 
 export const store = reactive({
   /** Copies of the bundled data (the city generator watches these). */
@@ -127,7 +127,7 @@ export function selectMember(id: string) {
   store.panel = 'details'
 }
 
-/** Opens a Glossary or People entry (data/glossary.json, data/people.json). */
+/** Opens a Glossary, People or Side quests entry (data/glossary.json, people.json, quests.json). */
 export function selectLore(id: string) {
   store.selection = { type: 'lore', id }
   store.panel = 'details'

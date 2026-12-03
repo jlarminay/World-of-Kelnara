@@ -5,7 +5,7 @@ import type { Feature } from 'geojson'
 import { layers, type LayerName } from '@/world/data'
 import { categoryOf, FEATURE_INFO, MEMBER_INFO, SESSION_INFO, type Category } from '@/world/categories'
 import { members } from '@/world/party'
-import { lore, LORE_INFO } from '@/world/lore'
+import { allLore, LORE_INFO } from '@/world/lore'
 import { sessions } from '@/world/sessions'
 import { store, type Selection } from '@/state/store'
 
@@ -57,8 +57,8 @@ const memberEntries: SearchEntry[] = members.map((m) => ({
   selection: { type: 'member', id: m.id },
 }))
 
-/** Glossary words and people the party has met. */
-const loreEntries: SearchEntry[] = [...lore.glossary, ...lore.people].map((e) => ({
+/** Glossary words, people the party has met, and side quests. */
+const loreEntries: SearchEntry[] = allLore.map((e) => ({
   key: `lore:${e.id}`, name: e.name, aliases: e.aliases ?? [], kind: e.kind, subtitle: `${LORE_INFO[e.kind].label} · ${e.category}`,
   summary: e.text, text: e.text, category: LORE_INFO[e.kind], selection: { type: 'lore', id: e.id },
 }))

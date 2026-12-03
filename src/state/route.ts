@@ -7,10 +7,10 @@ import { layers, type LayerName } from '@/world/data'
 import { placeById, selectFeature, selectLore, selectMember, selectPlace, selectSession, store, type Panel } from './store'
 
 /** Panels that are pages of their own (not a selection). */
-const LIST_PANELS: Partial<Record<Panel, string>> = { menu: 'menu', sessions: 'sessions', party: 'party', glossary: 'glossary', people: 'people', directions: 'directions', results: 'search' }
+const LIST_PANELS: Partial<Record<Panel, string>> = { menu: 'menu', sessions: 'sessions', party: 'party', glossary: 'glossary', people: 'people', quests: 'quests', directions: 'directions', results: 'search' }
 
 /** The route for what is open now: '' (nothing), a place id, session/3, party/storvald, glossary/xezus, people/dion,
- * feature/lakes/lake-1, a list panel (menu, sessions, party, glossary, people, directions, search), or the web
+ * feature/lakes/lake-1, a list panel (menu, sessions, party, glossary, people, quests, directions, search), or the web
  * of connections (web, web/<node id>). */
 export function routeOf(): string {
   if (store.web.open) return store.web.focus ? `web/${store.web.focus}` : 'web'
@@ -42,7 +42,7 @@ export function applyRoute(route: string) {
   const [head, a, b] = route.split('/')
   if (head === 'session' && sessionByN.has(Number(a))) return selectSession(Number(a))
   if (head === 'party' && a && memberById.has(a)) return selectMember(a)
-  if ((head === 'glossary' || head === 'people') && a && loreById(a)) return selectLore(a)
+  if ((head === 'glossary' || head === 'people' || head === 'quests') && a && loreById(a)) return selectLore(a)
   if (head === 'feature' && a in layers && (layers[a as LayerName].features as { properties?: { id?: string } }[]).some((f) => f.properties?.id === b))
     return selectFeature(a as LayerName, b)
   if (route && placeById.value.has(route)) return selectPlace(route)

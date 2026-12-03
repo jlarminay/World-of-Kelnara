@@ -54,14 +54,15 @@
    "id": "xezus",
    "name": "Xezus",
    "category": "Gods and faith",
-   "text": "Worshipped by the gnolls of the cave and by Valron's cult. The masked man found the gnolls in their cave and taught them about Xezus and their own power, and they bore its sign, the horned skull. The high priests of the Emerald Citadel were taken aback to hear of another deity.\n\nAccording to Dion, Xezus is not a god at all: he is a massive, unknown creature as old as the dragons, not in any traditional teaching. A foundation-shaking entity of fire and earth from the era of dragons, who can share endless wisdom from his time here. Every member of the cult has met him.\n\nPast the Northern Outpost, a secret path leads north through the forest and into the mountains to reach him.",
+   "text": "Worshipped by the gnolls of the cave and by Valron's cult. The masked man found the gnolls in their cave and taught them about Xezus and their own power, and they bore its sign, the horned skull. The high priests of the Emerald Citadel were taken aback to hear of another deity.\n\nAccording to Dion, Xezus is not a god at all: he is a massive, unknown creature as old as the dragons, not in any traditional teaching. A foundation-shaking entity of fire and earth from the era of dragons, who can share endless wisdom from his time here. Every member of the cult has met him.\n\nPast the Northern Outpost, a secret path leads north through the forest and into the mountains to reach him.\n\nDion told the party the way to him, and marked it on their maps: the Old Mines, almost directly north of the Northern Outpost, close to the mountain peak. Nobody knows for sure he is there, but he is assumed to be. He is incredibly old and powerful, with a very short temper: the cult warned the party to accept everything he says, and not to argue, or he will kill them out of anger.",
    "see": [
     "cult-of-xezus",
     "horned-skull",
     "masked-man",
     "place-gnoll-cave",
     "place-northern-outpost",
-    "rumored-xezus"
+    "place-old-mines",
+    "valrons-mask"
    ],
    "first": 3
   },
@@ -74,7 +75,7 @@
     "cultists",
     "cultist"
    ],
-   "text": "Valron's followers, who travelled south with Dion in the black-robed caravan: pale, in black robes, hardened from living in the mountains. They don't seem crazy; they have all met Xezus, and are clear-headed in their beliefs.\n\nThey say the whole trinity is false and there are no gods: people were lied to, and the trinity keeps them weak and trapped. The three churches are wrong, and exiling people is a terrible crime. The dragons and the seals are real, but anybody can use magic, and with training people other than the Meruions could perform the seal. The Meruions could make a new seal with power from within, without relying on magic from the deities.\n\nThey want to spread the word by gathering the Meruions and opening their eyes to the truth of the world.",
+   "text": "Valron's followers, who travelled south with Dion in the black-robed caravan: pale, in black robes, hardened from living in the mountains. They don't seem crazy; they have all met Xezus, and are clear-headed in their beliefs.\n\nThey say the whole trinity is false and there are no gods: people were lied to, and the trinity keeps them weak and trapped. The three churches are wrong, and exiling people is a terrible crime. The dragons and the seals are real, but anybody can use magic, and with training people other than the Meruions could perform the seal. The Meruions could make a new seal with power from within, without relying on magic from the deities.\n\nThey want to spread the word by gathering the Meruions and opening their eyes to the truth of the world.\n\nValron's caravan did not come from Olympus, but from the Old Mines in the north, and was heading south to look for the Meruion of the southern province. Another party of theirs, near Olympus, is looking for the Meruion of the northern province. They are trying as much as they can to delay the citadels from learning of their plans, knowing the citadels will eventually find out.",
    "see": [
     "xezus",
     "masked-man",
@@ -168,9 +169,13 @@
     "high priests",
     "high priest"
    ],
-   "text": "The leaders of the grand temple of Freya in the Emerald Citadel. They are all elven, as are most of the priests and leaders. They sent seasoned scouts to search the northern mountains, and gave the party work in the city in the meantime.",
+   "text": "The leaders of the grand temple of Freya in the Emerald Citadel. They are all elven, as are most of the priests and leaders. They sent seasoned scouts to search the northern mountains, and gave the party work in the city in the meantime.\n\nThree of them are high elves: Amrat Legrat, Nethera Thavelt and Lemphila Gemhild. When the party came back without Dion or Olde, they heard the story in the council room, gave the party a sending stone, and asked them to take a new group north to the Northern Outpost. They will tell Vaelthorn the party are entering their province: they'll have to talk to the citadel in Olympus.",
    "see": [
-    "place-grand-citadel"
+    "place-grand-citadel",
+    "amrat-legrat",
+    "nethera-thavelt",
+    "lemphila-gemhild",
+    "sending-stone"
    ],
    "first": 2
   },
@@ -276,7 +281,7 @@
    "aliases": [
     "moonsugar"
    ],
-   "text": "A drug. Clover became addicted to it during the three years in the Emerald Citadel.",
+   "text": "A drug. Clover became addicted to it during the three years in the Emerald Citadel.\n\nHer old dealer, a little orphan boy the party named Lob, was at her farewell show selling it, and she resisted. On the road north Lob sold some to a guard.",
    "first": 4
   },
   {
@@ -290,6 +295,37 @@
     "jimothy"
    ],
    "first": 4
+  },
+  {
+   "id": "valrons-mask",
+   "name": "Valron's mask",
+   "category": "Other",
+   "text": "The mask with a white skull on it that Valron wore. One of his cultists gave it to the party when they parted from the caravan: they will need it on their travels into the north, to show Xezus. Botox gave it to the high priests, and the party eventually got it back.",
+   "see": [
+    "masked-man",
+    "xezus"
+   ],
+   "first": 6
+  },
+  {
+   "id": "sending-stone",
+   "name": "The sending stone",
+   "category": "Other",
+   "aliases": [
+    "sending stone"
+   ],
+   "text": "One of a pair. The high priests gave it to the party before they went north, and kept the other.",
+   "see": [
+    "high-priests"
+   ],
+   "first": 6
+  },
+  {
+   "id": "citadel-messages",
+   "name": "Messages between the citadels",
+   "category": "History and lore",
+   "text": "In the capital and the major outposts there is magic that allows very quick messages, and limited teleportation, between them.",
+   "first": 6
   }
  ]
 }

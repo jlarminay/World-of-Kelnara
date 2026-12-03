@@ -23,6 +23,8 @@ export interface Member {
   color: string
   /** An image in public/ (e.g. "party/golgamutt.webp"), or null for the coloured initial. */
   portrait: string | null
+  /** No longer played: listed last on the Party page, greyed out. */
+  inactive?: boolean
   /** A sentence or two: what sets this character apart. */
   summary: string
   /** What they did, one line each, with the session it happened in. */
@@ -30,8 +32,8 @@ export interface Member {
   /** Places that matter to them, and why. */
   places: { id: string; why: string }[]
 }
-/** The characters, in the order of reference/players/PARTY.md. */
-export const members = party.members as Member[]
+/** The characters, alphabetical, with the ones no longer played last. */
+export const members = (party.members as Member[]).slice().sort((a, b) => Number(!!a.inactive) - Number(!!b.inactive) || a.name.localeCompare(b.name))
 export const memberByName = new Map(members.map((m) => [m.name.toLowerCase(), m]))
 export const memberById = new Map(members.map((m) => [m.id, m]))
 /** Characters linked to a place (members[].places). */

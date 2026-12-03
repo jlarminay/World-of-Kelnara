@@ -21,6 +21,7 @@ import { BASE_ZOOM, MAX_ZOOM, levelToZoom } from '@/world/coords'
 import { bboxOf } from '@/world/geo'
 import { categoryOf, isPinned, pinImageId } from '@/world/categories'
 import { RANKS } from '@/world/types'
+import { shownFrom } from '@/world/events'
 import { hereAt } from '@/world/party'
 import { clearSelection, mapRef, placeById, selectPlace, selectSession, sheetPx, store } from '@/state/store'
 import { applyRoute, routeOf } from '@/state/route'
@@ -44,7 +45,7 @@ maplibregl.addProtocol('glyphs', async (params) => {
 export const CLICKABLE_PLACES = ['place-poi', 'place-settlement', 'place-district']
 const CLICKABLE_FEATURES: [string, LayerName][] = [['heimdall', 'areas'], ['lakes', 'lakes'], ['forests', 'forests'], ['mountains', 'mountains']]
 
-/** Adds the per-feature styling props the map style reads (`_icon`, `_color`, `_sort`, `_pinned`). */
+/** Adds the per-feature styling props the map style reads (`_icon`, `_color`, `_sort`, `_pinned`), and raises the level of past events (src/world/events.ts). */
 function decoratePlaces(): FeatureCollection {
   const generated = new Set(store.settlements.map((s) => s.placeId))
   return {
@@ -55,7 +56,7 @@ function decoratePlaces(): FeatureCollection {
       const rankIcon = p.rank === 'capital' ? 'dot-capital' : p.rank === 'city' ? 'dot-city' : 'dot-town'
       return {
         ...f,
-        properties: { ...p, _generated: generated.has(p.id), _pinned: pinned, _icon: pinned ? pinImageId(p.kind) : rankIcon, _color: categoryOf(p).color, _sort: RANKS.indexOf(p.rank) },
+        properties: { ...p, minzoom: shownFrom(p), _generated: generated.has(p.id), _pinned: pinned, _icon: pinned ? pinImageId(p.kind) : rankIcon, _color: categoryOf(p).color, _sort: RANKS.indexOf(p.rank) },
       }
     }),
   }
@@ -343,7 +344,7 @@ export function flyToPlace(id: string) {
   const p = place.properties
   // Settlements with a generated city zoom to show the whole built-up area.
   const settlement = store.settlements.find((s) => s.placeId === id)
-  const target = settlement ? 12.2 : levelToZoom(p.minzoom) + 1.5
+  const target = settlement ? 12.2 : levelToZoom(shownFrom(p)) + 1.5
   map.flyTo({ center: place.geometry.coordinates as [number, number], zoom: Math.max(map.getZoom(), target), padding: cameraPadding(), duration: 1200 })
 }
 

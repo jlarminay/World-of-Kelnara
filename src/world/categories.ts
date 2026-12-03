@@ -2,7 +2,7 @@
 import type { IconNode } from 'lucide'
 import {
   Anchor, Apple, Beer, Castle, Church, Crown, House, Landmark, MapPin, Mountain, Pickaxe, Skull,
-  Building2, CircleAlert, DoorOpen, ScrollText, UsersRound, BookA, UserRound, TowerControl, TreeDeciduous, Warehouse, Wheat, Tent, Waves, Trees, Flag, Shield, Swords, CircleQuestionMark,
+  Building2, CircleAlert, DoorOpen, ScrollText, UsersRound, BookA, UserRound, TowerControl, TreeDeciduous, Warehouse, Wheat, Tent, Waves, Trees, Flag, Shield, Swords, CircleQuestionMark, Theater, Houses, Goal, Circle, Ship, BrickWall,
 } from 'lucide'
 import type { PlaceProps, Rank } from './types'
 
@@ -41,23 +41,32 @@ export const KINDS: Record<string, Category> = {
   mill: { label: 'Mill', color: '#34a853', icon: Warehouse },
   grove: { label: 'Grove', color: '#34a853', icon: TreeDeciduous },
   house: { label: 'House', color: '#795548', icon: House },
+  hall: { label: 'Meeting hall', color: '#f29900', icon: Theater },
   inn: { label: 'Inn', color: '#f29900', icon: Beer },
   tavern: { label: 'Tavern', color: '#f29900', icon: Beer },
   port: { label: 'Port', color: '#1a73e8', icon: Anchor },
   camp: { label: 'Camp', color: '#e8710a', icon: Tent },
-  ruin: { label: 'Ruin', color: '#5f6368', icon: Skull },
+  ruin: { label: 'Ruin', color: '#5f6368', icon: BrickWall },
+  sunken: { label: 'Sunken ruin', color: '#0b57d0', icon: Ship },
   cave: { label: 'Cave', color: '#5f6368', icon: Cave },
   chasm: { label: 'Chasm', color: '#5f6368', icon: Chasm },
+  abyss: { label: 'Abyss', color: '#202124', icon: Skull }, // the only skull on the map
+  tree: { label: 'Tree', color: '#188038', icon: TreeDeciduous },
   event: { label: 'Event', color: '#d93025', icon: CircleAlert },
   rumored: { label: 'Rumored location', color: '#e8710a', icon: CircleQuestionMark },
+  // an ordinary spot where something happened (a camp, a clearing, a cave): a plain dot on the map, no icon
+  site: { label: 'Site', color: '#5f6368', icon: Circle },
   default: { label: 'Point of interest', color: '#5f6368', icon: MapPin },
 }
+
+/** Towns and villages (and camps, settlements…) are one category: a small grey badge with houses. */
+export const TOWN_INFO: Category = { label: 'Town', color: '#202124', icon: Houses }
 
 export const RANK_INFO: Record<Rank, Category> = {
   capital: { label: 'Capital city', color: '#202124', icon: Crown },
   city: { label: 'City', color: '#202124', icon: Building2 },
-  town: { label: 'Town', color: '#3c4043', icon: House },
-  village: { label: 'Village', color: '#3c4043', icon: House },
+  town: TOWN_INFO,
+  village: TOWN_INFO,
   district: { label: 'District', color: '#5f6368', icon: Flag },
   farm: { label: 'Farm', color: '#34a853', icon: Wheat },
   poi: KINDS.default,
@@ -73,6 +82,8 @@ export const MEMBER_INFO: Category = { label: 'Party member', color: '#1a73e8', 
 /** Glossary words and people (data/glossary.json, data/people.json). */
 export const GLOSSARY_INFO: Category = { label: 'Glossary', color: '#00897b', icon: BookA }
 export const PEOPLE_INFO: Category = { label: 'Person', color: '#e37400', icon: UserRound }
+/** Side quests (data/quests.json). */
+export const QUEST_INFO: Category = { label: 'Side quest', color: '#c5221f', icon: Goal }
 
 export const FEATURE_INFO: Record<string, Category> = {
   lake: { label: 'Lake', color: '#1a73e8', icon: Waves },

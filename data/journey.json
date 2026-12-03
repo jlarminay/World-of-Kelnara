@@ -17,7 +17,7 @@
   {
    "session": 3,
    "stops": [
-    { "at": [-0.278, 0.0717], "label": "Owlbear camp", "approx": true, "cross": true, "note": "Following the last gnoll into the night. Where exactly is a guess." },
+    { "place": "place-owlbear-camp", "approx": true, "note": "Following the last gnoll into the night. Where exactly is a guess." },
     { "at": [-0.2798, 0.0699], "label": "Last gnoll caught", "approx": true, "cross": true, "note": "It was wandering, roughly towards the Scorched Lands. Where exactly is a guess." }
    ]
   },
@@ -33,7 +33,19 @@
   {
    "session": 5,
    "stops": [
-    { "at": [-0.195845, 0.157057], "label": "Camp with the caravan", "approx": true, "note": "Two days back south with Valron's caravan and Dion; one more night before Green Rock. Exactly where on the road is a guess." }
+    { "at": [-0.202362, 0.16652], "label": "Camp with the caravan", "approx": true, "note": "Two days back south with Valron's caravan and Dion; one more night before Green Rock. Exactly where on the road is a guess." }
+   ]
+  },
+  {
+   "session": 6,
+   "stops": [
+    { "at": [-0.19487, 0.175041], "label": "A day north, then back", "approx": true, "note": "Leaving Dion and Olde with the caravan, we travel north for a day so they believe we're heading north, then turn back." },
+    { "place": "farm-jimothys-radishes", "note": "Jimothy hanging from the Green Rock signpost. We bury him in the field." },
+    { "place": "farm-roslows-radishes", "note": "We see Roslow, and don't tell him about Jimothy." },
+    { "place": "place-grand-citadel", "note": "The high priests; Clover's farewell show; Lob joins us." },
+    { "place": "place-emerald-main-gate", "note": "We leave the city with Worf's caravan." },
+    { "place": "place-oakville", "note": "Nine days north with Worf's caravan." },
+    { "place": "event-ogre-clearing", "note": "Side quest: Log Jammed. Three ogres break through the trees." }
    ]
   }
  ]

@@ -5519,8 +5519,9 @@
    "type": "Feature",
    "properties": {
     "id": "forest-5",
-    "name": null,
-    "kind": "forest"
+    "name": "Emerald Forest",
+    "kind": "forest",
+    "description": "Forest north of the Cerulean Lake, along the west side of the road north from the Emerald Citadel. Oakville logs its edge, and the way to the Old Mines runs through it north of the Northern Outpost."
    },
    "geometry": {
     "type": "Polygon",

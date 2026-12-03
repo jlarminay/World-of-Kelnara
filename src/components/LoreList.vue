@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Menu → Glossary / People: every entry, under its category heading, with the start of its text.
+// Menu → Glossary / People / Side quests: every entry, under its category heading, with the start of its text.
 import { computed } from 'vue'
 import { ArrowLeft } from 'lucide-vue-next'
 import { LORE_INFO, LORE_TITLE, loreGroups, type LoreKind } from '@/world/lore'

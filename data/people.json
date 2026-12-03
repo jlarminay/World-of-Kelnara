@@ -5,7 +5,7 @@
    "id": "dion",
    "name": "Dion",
    "category": "The commune",
-   "text": "A ten-year-old half-elf mixed with halfling, with unique features. A child of Freya and the next Meruion, due to ascend at 19. Not the messiah: a very naughty boy. Raised by the whole commune and taught by Allister.\n\nTaken by the masked man in the attack on the commune. His twine pendant with the symbol of Freya was found hanging from the bone throne in the gnoll cave, where his trail ended.\n\nThree years later he was found travelling south with Valron's black-robed caravan, and told the party to stop fighting. He says he is where he wants to be: there are no gods, everyone should find power only in themselves, and the Meruions should be gathered and the ritual stopped, so the strong prevail. Xezus, he says, showed him the truth. The party think he has been brainwashed.\n\nHe was very scared at first after being taken. They healed his leg with magic he had never seen, and he has since seen magic of many colours. He now casts magic through himself, no longer from Freya: he cast Goodberry in a beautiful red, his favourite colour. He wears a pendant with divination magic, likely shielding him from the Emerald Citadel's tracking.",
+   "text": "A ten-year-old half-elf mixed with halfling, with unique features. A child of Freya and the next Meruion, due to ascend at 19. Not the messiah: a very naughty boy. Raised by the whole commune and taught by Allister.\n\nTaken by the masked man in the attack on the commune. His twine pendant with the symbol of Freya was found hanging from the bone throne in the gnoll cave, where his trail ended.\n\nThree years later he was found travelling south with Valron's black-robed caravan, and told the party to stop fighting. He says he is where he wants to be: there are no gods, everyone should find power only in themselves, and the Meruions should be gathered and the ritual stopped, so the strong prevail. Xezus, he says, showed him the truth. The party think he has been brainwashed.\n\nHe was very scared at first after being taken. They healed his leg with magic he had never seen, and he has since seen magic of many colours. He now casts magic through himself, no longer from Freya: he cast Goodberry in a beautiful red, his favourite colour. He wears a pendant with divination magic, likely shielding him from the Emerald Citadel's tracking.\n\nWhen the party turned back to the Emerald Citadel, Olde stayed with him, and Dion was thrilled. He told Golgamutt no to meeting Xezus: he must continue on his journey.",
    "see": [
     "meruion",
     "masked-man",
@@ -79,7 +79,10 @@
     "gray",
     "sky"
    ],
-   "first": 2
+   "first": 2,
+   "places": [
+    "place-owlbear-camp"
+   ]
   },
   {
    "id": "quid",
@@ -120,16 +123,72 @@
    "first": 2
   },
   {
+   "id": "amrat-legrat",
+   "name": "Amrat Legrat",
+   "category": "The Emerald Citadel",
+   "aliases": [
+    "Amrat"
+   ],
+   "text": "A high elf, and one of the three high priests of the grand temple of Freya. The party talked to him the most when they came back without Dion or Olde.",
+   "see": [
+    "nethera-thavelt",
+    "lemphila-gemhild",
+    "high-priests"
+   ],
+   "places": [
+    "place-grand-citadel"
+   ],
+   "first": 6
+  },
+  {
+   "id": "nethera-thavelt",
+   "name": "Nethera Thavelt",
+   "category": "The Emerald Citadel",
+   "aliases": [
+    "Nethera"
+   ],
+   "text": "A high elf, and one of the three high priests of the grand temple of Freya.",
+   "see": [
+    "amrat-legrat",
+    "lemphila-gemhild",
+    "high-priests"
+   ],
+   "places": [
+    "place-grand-citadel"
+   ],
+   "first": 6
+  },
+  {
+   "id": "lemphila-gemhild",
+   "name": "Lemphila Gemhild",
+   "category": "The Emerald Citadel",
+   "aliases": [
+    "Lemphila"
+   ],
+   "text": "A high elf, and one of the three high priests of the grand temple of Freya.",
+   "see": [
+    "amrat-legrat",
+    "nethera-thavelt",
+    "high-priests"
+   ],
+   "places": [
+    "place-grand-citadel"
+   ],
+   "first": 6
+  },
+  {
    "id": "worf",
    "name": "Worf",
    "category": "The barracks",
-   "text": "A dwarf. One of Storvald's three friends from the barracks, with Grifter and Zelf.",
+   "text": "A dwarf. One of Storvald's three friends from the barracks, with Grifter and Zelf.\n\nCaptain of the caravan the high priests sent to restock and rebuild the Northern Outpost, and to be the outpost's captain. The party travelled north with him, and Storvald warned him he had a moonsugar user in his ranks.",
    "see": [
     "grifter",
-    "zelf"
+    "zelf",
+    "nicky"
    ],
    "places": [
-    "place-emerald-barracks"
+    "place-emerald-barracks",
+    "place-northern-outpost"
    ],
    "first": 4
   },
@@ -165,13 +224,15 @@
    "id": "nicky",
    "name": "Nicky",
    "category": "The barracks",
-   "text": "A grung. One of Curtis's three friends from the barracks, with Ricky and Dicky.",
+   "text": "A grung. One of Curtis's three friends from the barracks, with Ricky and Dicky.\n\nTravelled north with Worf's caravan, to the Northern Outpost.",
    "see": [
     "ricky",
-    "dicky"
+    "dicky",
+    "worf"
    ],
    "places": [
-    "place-emerald-barracks"
+    "place-emerald-barracks",
+    "place-northern-outpost"
    ],
    "first": 4
   },
@@ -207,10 +268,11 @@
    "id": "roslow",
    "name": "Roslow",
    "category": "On the road",
-   "text": "A rough, bearded man in a white tunic, baggy trousers and muddy boots, working a brand-new radish farm alone and hoping to sell to the citadel. He says he farmed elsewhere before, totally convincingly. A fan of Golgamutt's book.\n\nJimothy's old friend, who farmed Green Rock with him; Jimothy won't say what happened between them.",
+   "text": "A rough, bearded man in a white tunic, baggy trousers and muddy boots, working a brand-new radish farm alone and hoping to sell to the citadel. He says he farmed elsewhere before, totally convincingly. A fan of Golgamutt's book.\n\nJimothy's old friend, who farmed Green Rock with him; Jimothy won't say what happened between them.\n\nThe party saw him on their way back to the citadel, and didn't tell him about Jimothy. At Clover's farewell show, Storvald handed out a ton of his radishes to promote the farm.",
    "see": [
     "jimothy",
-    "the-book"
+    "the-book",
+    "radish-me-lover"
    ],
    "places": [
     "farm-roslows-radishes",
@@ -222,10 +284,11 @@
    "id": "jimothy",
    "name": "Jimothy",
    "category": "On the road",
-   "text": "A tall, slender man with blond hair who runs Green Rock Farm. He was raised in Green Rock, taken away with some survivors after the village was attacked, and came back later to start the farm with his friend Roslow. He sells radishes to local towns and passing travellers.\n\nHis food is almost exactly like Roslow's. A crumpled note in his room says he loves Roslow.",
+   "text": "A tall, slender man with blond hair who runs Green Rock Farm. He was raised in Green Rock, taken away with some survivors after the village was attacked, and came back later to start the farm with his friend Roslow. He sells radishes to local towns and passing travellers.\n\nHis food is almost exactly like Roslow's. A crumpled note in his room says he loves Roslow.\n\nWhen the party came back past Green Rock, his body was hanging from the Green Rock signpost. It was most likely suicide: the party had told him Roslow was doing great, and he was too depressed by it. They cut him down and buried him in the field with funeral rites, then looted his house. Side quest failed: Radish Me Lover.",
    "see": [
     "roslow",
-    "the-book"
+    "the-book",
+    "radish-me-lover"
    ],
    "places": [
     "farm-jimothys-radishes"
@@ -240,13 +303,14 @@
     "masked man",
     "The masked man"
    ],
-   "text": "The masked man: an aasimar who wore a mask with a white skull on it; his gnolls bore the same brand. Took Dion from the commune by dimension door, and got away with him.\n\nHe found the gnolls in their cave and taught them about Xezus and their own power, and taught their lord \"fire breathing\" (probably just a fire-breathing potion). Tracks by the bone throne end at a wall, as if he left with Dion by dimension door. He seems to hail from the northern mountains.\n\nThree years later he stepped out of the black-robed caravan after Dion. Once named as Valron, he took off his mask. He doubted the party wouldn't run to warn the Emerald Citadel if they only travelled with the caravan for three days, and told his men to keep an eye on them.",
+   "text": "The masked man: an aasimar who wore a mask with a white skull on it; his gnolls bore the same brand. Took Dion from the commune by dimension door, and got away with him.\n\nHe found the gnolls in their cave and taught them about Xezus and their own power, and taught their lord \"fire breathing\" (probably just a fire-breathing potion). Tracks by the bone throne end at a wall, as if he left with Dion by dimension door. He seems to hail from the northern mountains.\n\nThree years later he stepped out of the black-robed caravan after Dion. Once named as Valron, he took off his mask. He doubted the party wouldn't run to warn the Emerald Citadel if they only travelled with the caravan for three days, and told his men to keep an eye on them.\n\nWhen the party parted from the caravan, one of his cultists gave them Valron's mask: they will need it in the north, to show Xezus.",
    "see": [
     "xezus",
     "cult-of-xezus",
     "horned-skull",
     "dion",
-    "gnoll-lord"
+    "gnoll-lord",
+    "valrons-mask"
    ],
    "places": [
     "place-commune-of-freya",
@@ -319,6 +383,23 @@
     "place-gnoll-cave"
    ],
    "first": 3
+  },
+  {
+   "id": "ogres",
+   "name": "The ogres",
+   "category": "Enemies",
+   "aliases": [
+    "ogres",
+    "ogre"
+   ],
+   "text": "Something large has been encroaching on Oakville's logging grounds, half a day's travel into the forest, marking its territory. It bludgeoned some of the villagers and broke their bones. In the clearing the party found very large footprints and branches broken as high as eight feet: an ogre, Fugly reckoned, likely three of them by the tracks, with a den nearby.\n\nAs the party moved into the clearing, three ogres broke through the trees at them.",
+   "see": [
+    "log-jammed"
+   ],
+   "first": 6,
+   "places": [
+    "event-ogre-clearing"
+   ]
   }
  ]
 }

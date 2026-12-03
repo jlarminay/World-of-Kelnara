@@ -4,7 +4,7 @@ import { computed } from 'vue'
 import type { Feature } from 'geojson'
 import { store } from '@/state/store'
 import { layers, type LayerName } from './data'
-import { lore } from './lore'
+import { allLore } from './lore'
 import { members } from './party'
 
 /** What a name links to. For features the id is "layer:id". */
@@ -25,7 +25,7 @@ export const namePattern = computed(() => {
     const p = f.properties
     for (const name of [p.name, ...(p.aliases ?? [])]) if (name.length >= 4) add(name, { attr: 'data-place', id: p.id })
   }
-  for (const e of [...lore.glossary, ...lore.people]) for (const name of [e.name, ...(e.aliases ?? [])]) add(name, { attr: 'data-lore', id: e.id })
+  for (const e of allLore) for (const name of [e.name, ...(e.aliases ?? [])]) add(name, { attr: 'data-lore', id: e.id })
   for (const m of members) {
     if (m.surname) add(`${m.name} ${m.surname}`, { attr: 'data-member', id: m.id })
     add(m.name, { attr: 'data-member', id: m.id })
