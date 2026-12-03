@@ -262,7 +262,7 @@ export function buildStyle(): StyleSpecification {
     { id: 'place-poi', type: 'symbol', source: 'places', filter: ['all', ['==', ['get', '_pinned'], true], atLevel],
       layout: { 'icon-image': ['get', '_icon'], 'icon-size': ramp([z(2), 0.85], [z(8), 1]),
         'text-field': ['get', 'name'], 'text-font': FONT.bold, 'text-size': 11.5, 'text-max-width': 8,
-        'text-variable-anchor': ['left', 'right', 'top', 'bottom'], 'text-radial-offset': 1.1, 'text-justify': 'auto',
+        'text-variable-anchor': ['left', 'right', 'top', 'bottom'], 'text-radial-offset': ['match', ['get', 'kind'], 'site', 0.6, 1.1], 'text-justify': 'auto',
         'text-optional': true, 'symbol-sort-key': ['get', '_sort'] },
       paint: { 'text-color': ['get', '_color'], 'text-halo-color': C.halo, 'text-halo-width': 1.5 } },
     { id: 'place-settlement', type: 'symbol', source: 'places',

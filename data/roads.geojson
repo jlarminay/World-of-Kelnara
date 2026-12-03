@@ -2023,6 +2023,76 @@
   {
    "type": "Feature",
    "properties": {
+    "id": "path-owlbear-camp",
+    "name": null,
+    "rank": "trail",
+    "from": "Gnoll Cave",
+    "to": "Owlbear Camp",
+    "length_km": 10.0,
+    "minzoom": 2,
+    "description": "The way the party followed the surviving gnoll from the cave into the night, to where they camped."
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -0.27621,
+      0.07346
+     ],
+     [
+      -0.276356,
+      0.07334
+     ],
+     [
+      -0.276568,
+      0.073168
+     ],
+     [
+      -0.276797,
+      0.072976
+     ],
+     [
+      -0.277,
+      0.0728
+     ],
+     [
+      -0.277168,
+      0.072643
+     ],
+     [
+      -0.277324,
+      0.07249
+     ],
+     [
+      -0.277469,
+      0.072342
+     ],
+     [
+      -0.2776,
+      0.0722
+     ],
+     [
+      -0.277723,
+      0.072056
+     ],
+     [
+      -0.277838,
+      0.071913
+     ],
+     [
+      -0.277933,
+      0.071788
+     ],
+     [
+      -0.278,
+      0.0717
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
     "id": "path-roslow",
     "name": null,
     "rank": "trail",

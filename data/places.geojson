@@ -259,7 +259,7 @@
     "id": "place-sunken-city",
     "name": "The Sunken City",
     "rank": "poi",
-    "kind": "ruin",
+    "kind": "sunken",
     "province": null,
     "minzoom": 2,
     "aliases": [
@@ -614,7 +614,7 @@
     "id": "place-gnoll-cave",
     "name": "Gnoll Cave",
     "rank": "poi",
-    "kind": "cave",
+    "kind": "site",
     "province": "Eldravane",
     "description": "A gnoll den in a cave beneath a mound, where the masked man took Dion after the attack.",
     "details": "The cave sits under a mound with a small vent hole on top, opening onto a clearing. Inside, passages climb upward, and a boulder trap sits above a lower passage. The gnolls who lived here bore the horned skull, the sign of Xezus; the masked man found them in this den and taught them about Xezus and their own power.\n\nDeeper in is a throne-like chair made of bone, where Dion's twine pendant with the symbol of Freya was found hanging. Tracks of an adult and a halfling end in front of a wall near the throne, as if they left by dimension door.",
@@ -625,6 +625,27 @@
     "coordinates": [
      -0.27621,
      0.07346
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "place-owlbear-camp",
+    "name": "Owlbear Camp",
+    "rank": "poi",
+    "kind": "site",
+    "province": "Eldravane",
+    "minzoom": 3,
+    "when": "Session 3: the night after the gnoll cave",
+    "description": "Where the party camped for the night while following the surviving gnoll, and were attacked by an owlbear.",
+    "details": "Olde tracked the surviving gnoll from the cave into the night, and the party camped here. An owlbear attacked: Olde jumped up groggily with a pipe in his mouth, marked it, then shot Storvald in the backside, and later Captain Callan. Storvald stayed up with Relentless Endurance and cleaved the owlbear with his greataxe, Golgamutt hit Storvald with an Eldritch Blast, and Callan finished it off. The party long rested here and levelled up.\n\nWhere exactly is a guess."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -0.278,
+     0.0717
     ]
    }
   },
@@ -739,10 +760,10 @@
    "properties": {
     "id": "event-ogre-clearing",
     "name": "Lumber Clearing",
-    "rank": "event",
-    "kind": "event",
+    "rank": "poi",
+    "kind": "site",
     "province": "Eldravane",
-    "description": "One of Oakville's logging areas, half a day's travel into the forest, where three ogres broke through the trees at the party.",
+    "description": "One of Oakville's logging areas, half a day's travel into the forest. Something has been encroaching on it, and three ogres broke through the trees at the party here.",
     "details": "Very large footprints, branches broken as high as eight feet, and abandoned logging tools. There is likely a den nearby.",
     "minzoom": 3,
     "when": "Session 6: half a day into the forest from Oakville"

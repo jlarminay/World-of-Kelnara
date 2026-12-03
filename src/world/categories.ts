@@ -2,7 +2,7 @@
 import type { IconNode } from 'lucide'
 import {
   Anchor, Apple, Beer, Castle, Church, Crown, House, Landmark, MapPin, Mountain, Pickaxe, Skull,
-  Building2, CircleAlert, DoorOpen, ScrollText, UsersRound, BookA, UserRound, TowerControl, TreeDeciduous, Warehouse, Wheat, Tent, Waves, Trees, Flag, Shield, Swords, CircleQuestionMark, Theater, Houses, Goal,
+  Building2, CircleAlert, DoorOpen, ScrollText, UsersRound, BookA, UserRound, TowerControl, TreeDeciduous, Warehouse, Wheat, Tent, Waves, Trees, Flag, Shield, Swords, CircleQuestionMark, Theater, Houses, Goal, Circle, Ship, BrickWall,
 } from 'lucide'
 import type { PlaceProps, Rank } from './types'
 
@@ -46,13 +46,16 @@ export const KINDS: Record<string, Category> = {
   tavern: { label: 'Tavern', color: '#f29900', icon: Beer },
   port: { label: 'Port', color: '#1a73e8', icon: Anchor },
   camp: { label: 'Camp', color: '#e8710a', icon: Tent },
-  ruin: { label: 'Ruin', color: '#5f6368', icon: Skull },
+  ruin: { label: 'Ruin', color: '#5f6368', icon: BrickWall },
+  sunken: { label: 'Sunken ruin', color: '#0b57d0', icon: Ship },
   cave: { label: 'Cave', color: '#5f6368', icon: Cave },
   chasm: { label: 'Chasm', color: '#5f6368', icon: Chasm },
-  abyss: { label: 'Abyss', color: '#202124', icon: Skull },
+  abyss: { label: 'Abyss', color: '#202124', icon: Skull }, // the only skull on the map
   tree: { label: 'Tree', color: '#188038', icon: TreeDeciduous },
   event: { label: 'Event', color: '#d93025', icon: CircleAlert },
   rumored: { label: 'Rumored location', color: '#e8710a', icon: CircleQuestionMark },
+  // an ordinary spot where something happened (a camp, a clearing, a cave): a plain dot on the map, no icon
+  site: { label: 'Site', color: '#5f6368', icon: Circle },
   default: { label: 'Point of interest', color: '#5f6368', icon: MapPin },
 }
 

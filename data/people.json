@@ -79,7 +79,10 @@
     "gray",
     "sky"
    ],
-   "first": 2
+   "first": 2,
+   "places": [
+    "place-owlbear-camp"
+   ]
   },
   {
    "id": "quid",

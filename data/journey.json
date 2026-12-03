@@ -17,7 +17,7 @@
   {
    "session": 3,
    "stops": [
-    { "at": [-0.278, 0.0717], "label": "Owlbear camp", "approx": true, "cross": true, "note": "Following the last gnoll into the night. Where exactly is a guess." },
+    { "place": "place-owlbear-camp", "approx": true, "note": "Following the last gnoll into the night. Where exactly is a guess." },
     { "at": [-0.2798, 0.0699], "label": "Last gnoll caught", "approx": true, "cross": true, "note": "It was wandering, roughly towards the Scorched Lands. Where exactly is a guess." }
    ]
   },

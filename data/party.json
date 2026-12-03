@@ -101,6 +101,10 @@
     {
      "id": "place-community-meeting-hall",
      "why": "Handed out Roslow's radishes at Clover's show."
+    },
+    {
+     "id": "place-owlbear-camp",
+     "why": "Cleaved the owlbear."
     }
    ]
   },
@@ -348,6 +352,10 @@
     {
      "id": "place-sunken-city",
      "why": "Saw it when his ship sank."
+    },
+    {
+     "id": "place-owlbear-camp",
+     "why": "Blasted Storvald again."
     }
    ]
   },
@@ -427,6 +435,10 @@
     {
      "id": "event-black-robed-caravan",
      "why": "Debated Valron."
+    },
+    {
+     "id": "place-owlbear-camp",
+     "why": "Shot Storvald and Callan instead of the owlbear."
     }
    ]
   },

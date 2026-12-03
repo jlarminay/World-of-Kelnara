@@ -192,7 +192,7 @@ Removed in Nov 2026; all edits are made directly in `data/`. A future "dev overl
 ## 7. Conventions
 
 - **ids** are stable forever (links, URLs and bakes depend on them): `place-<slug>`, `district-<slug>`, `farm-<slug>`, `event-<slug>`, `gate-<city>-<name>`, `area-<slug>` / `city-<slug>` (polygons), `road-` / `path-` / `street-` (roads), `settlement-<slug>`.
-- **rank** = importance (`capital|city|town|village|district|farm|poi|event`). **kind** = sub-type that picks the icon (`castle, gate, house, mine, shrine, farm, inn, port, ruin, cave, …`; add new ones in `src/world/categories.ts`).
+- **rank** = importance (`capital|city|town|village|district|farm|poi|event`). **kind** = sub-type that picks the icon (`castle, gate, house, mine, shrine, farm, inn, port, ruin, cave, …`; add new ones in `src/world/categories.ts`). Kind `site` is a location of no particular interest where something happened (a camp, a clearing, a cave): a plain grey dot, no icon. Rank `event` is something that happened where there is no meaningful location information (the black-robed caravan, somewhere on the road); trail spots with nothing there ("Last gnoll caught") stay as journey stops.
 - **minzoom** = detail level, not map zoom (zoom = 8 + level).
 - **parent** links a place to the place it is part of; it can chain (Golgamutt's House → The Heights → Emerald Citadel).
 - **area** on a place names its polygon in `areas.geojson`; **gates** list where roads cross a city's boundary.

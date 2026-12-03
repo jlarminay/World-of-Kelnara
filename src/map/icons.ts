@@ -73,5 +73,7 @@ export async function buildImages() {
   // towns and villages: a grey badge with houses, a touch smaller than a POI pin (24 px)
   images['dot-town'] = await pin('#80868b', TOWN_INFO.icon, 22) // lighter on the map than in lists
   await Promise.all(Object.entries(KINDS).map(async ([kind, c]) => (images[`pin-${kind}`] = await pin(c.color, c.icon))))
+  // sites are plain: a small dark dot, no glyph
+  images['pin-site'] = dot(9, '#5f6368', '#fff')
   return { images, pixelRatio: PR }
 }
