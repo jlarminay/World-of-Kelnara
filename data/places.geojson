@@ -88,7 +88,7 @@
     "minzoom": 3,
     "parent": "place-emerald-citadel",
     "area": "area-the-heights",
-    "description": "The high end of the peninsula, rising to the sheer cliffs where the Grand Citadel and the temple of Freya stand."
+    "description": "A small, exclusive district at the high end of the peninsula, rising to the sheer cliffs where the Grand Citadel and the temple of Freya stand."
    },
    "geometry": {
     "type": "Point",
@@ -114,8 +114,29 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -0.247435,
-     0.128099
+     -0.2487,
+     0.12935
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "district-the-slums",
+    "name": "The Slums",
+    "rank": "district",
+    "kind": "district",
+    "province": "Eldravane",
+    "minzoom": 3,
+    "parent": "place-emerald-citadel",
+    "area": "area-the-slums",
+    "description": "The poorest quarter of the city, packed in along the inside of the wall south of the Main Gate."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -0.246937,
+     0.125853
     ]
    }
   },
@@ -625,27 +646,6 @@
     "coordinates": [
      -0.27621,
      0.07346
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "properties": {
-    "id": "place-owlbear-camp",
-    "name": "Owlbear Camp",
-    "rank": "poi",
-    "kind": "site",
-    "province": "Eldravane",
-    "minzoom": 3,
-    "when": "Session 3: the night after the gnoll cave",
-    "description": "Where the party camped for the night while following the surviving gnoll, and were attacked by an owlbear.",
-    "details": "Olde tracked the surviving gnoll from the cave into the night, and the party camped here. An owlbear attacked: Olde jumped up groggily with a pipe in his mouth, marked it, then shot Storvald in the backside, and later Captain Callan. Storvald stayed up with Relentless Endurance and cleaved the owlbear with his greataxe, Golgamutt hit Storvald with an Eldritch Blast, and Callan finished it off. The party long rested here and levelled up.\n\nWhere exactly is a guess."
-   },
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     -0.278,
-     0.0717
     ]
    }
   },

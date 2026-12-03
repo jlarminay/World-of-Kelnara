@@ -42,7 +42,7 @@ const dot = (a: V, b: V) => a[0] * b[0] + a[1] * b[1]
 const len = (a: V) => Math.hypot(a[0], a[1])
 
 /** Keep the part of a convex polygon where n·p <= c. */
-function clipHalf(poly: Poly, n: V, c: number): Poly {
+export function clipHalf(poly: Poly, n: V, c: number): Poly {
   const out: Poly = []
   for (let i = 0; i < poly.length; i++) {
     const a = poly[i], b = poly[(i + 1) % poly.length]
@@ -56,7 +56,7 @@ function clipHalf(poly: Poly, n: V, c: number): Poly {
   return out
 }
 
-function area(poly: Poly) {
+export function area(poly: Poly) {
   let s = 0
   for (let i = 0; i < poly.length; i++) {
     const a = poly[i], b = poly[(i + 1) % poly.length]
@@ -65,14 +65,14 @@ function area(poly: Poly) {
   return s / 2
 }
 
-function centroid(poly: Poly): V {
+export function centroid(poly: Poly): V {
   let x = 0, y = 0
   for (const p of poly) { x += p[0]; y += p[1] }
   return [x / poly.length, y / poly.length]
 }
 
 /** Shrink a convex CCW polygon by d km on every side. */
-function inset(poly: Poly, d: number): Poly {
+export function inset(poly: Poly, d: number): Poly {
   let out = poly
   for (let i = 0; i < poly.length && out.length >= 3; i++) {
     const a = poly[i], b = poly[(i + 1) % poly.length], e = sub(b, a), l = len(e)
@@ -101,7 +101,7 @@ function clipSegment(p0: V, p1: V, poly: Poly): [V, V] | null {
 }
 
 /** Cut a convex polygon into a grid of cells aligned to angle `ang`, each shrunk by `gap`. */
-function gridCells(poly: Poly, ang: number, su: number, sv: number, gap: number, offU = 0, offV = 0): Poly[] {
+export function gridCells(poly: Poly, ang: number, su: number, sv: number, gap: number, offU = 0, offV = 0): Poly[] {
   const u: V = [Math.cos(ang), Math.sin(ang)], v: V = [-u[1], u[0]]
   const us = poly.map((p) => dot(p, u)), vs = poly.map((p) => dot(p, v))
   const out: Poly[] = []
@@ -163,7 +163,7 @@ function scatter(r: Rng, F: number, edge: (a: number) => number): Seed[] {
   return seeds
 }
 
-function voronoi(seeds: Seed[], reach: number): Poly[] {
+export function voronoi(seeds: Seed[], reach: number): Poly[] {
   return seeds.map((s) => {
     let poly: Poly = [
       [s.p[0] - reach, s.p[1] - reach], [s.p[0] + reach, s.p[1] - reach],

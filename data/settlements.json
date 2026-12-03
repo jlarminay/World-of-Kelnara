@@ -1,1 +1,78 @@
-[]
+[
+ {
+  "id": "settlement-emerald-citadel",
+  "placeId": "place-emerald-citadel",
+  "seed": 7,
+  "radiusKm": 32,
+  "farmlandKm": 0,
+  "oldTownKm": 0,
+  "arteries": 0,
+  "boundary": "city-emerald-citadel",
+  "districts": [
+   {
+    "area": "area-the-heights",
+    "wardKm": 6,
+    "blockKm": 1.8,
+    "streetKm": 0.45,
+    "laneKm": 0.18,
+    "green": 0.22
+   },
+   {
+    "area": "area-lower-city",
+    "wardKm": 4.2,
+    "blockKm": 1.1,
+    "streetKm": 0.4,
+    "laneKm": 0.14,
+    "green": 0.06
+   },
+   {
+    "area": "area-the-slums",
+    "wardKm": 3.0,
+    "blockKm": 0.42,
+    "streetKm": 0.35,
+    "laneKm": 0.07,
+    "green": 0.01,
+    "slum": true
+   }
+  ],
+  "landmarks": [
+   {
+    "place": "place-grand-citadel",
+    "km": 3.3,
+    "kmY": 2.6,
+    "keep": true
+   },
+   {
+    "place": "place-emerald-barracks",
+    "km": 0.7
+   }
+  ],
+  "streets": [
+   [
+    [
+     -0.2514,
+     0.1307
+    ],
+    [
+     -0.25483,
+     0.132468
+    ],
+    [
+     -0.25571,
+     0.133455
+    ]
+   ]
+  ],
+  "gardens": {
+   "place": "place-grand-citadel",
+   "km": 7.5,
+   "plotKm": 0.9,
+   "buildings": 0.12
+  },
+  "wall": {
+   "line": "wall-emerald-citadel",
+   "roadKm": 0.55,
+   "clearKm": 1.0
+  }
+ }
+]

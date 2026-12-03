@@ -2,13 +2,15 @@
 //  - every vertex of every road is a node; a road whose end lies on another road is joined to it there
 //  - the start and end are snapped to the nearest point on any road, and the gap is walked off-road
 //  - the caller picks the points to start from (a walled city's gates, or the place itself)
+//  - the streets of baked cities (data/generated) are roads too; they only join where they meet exactly
 import type { Feature, LineString, Position } from 'geojson'
 import { layers, world } from '@/world/data'
+import { baked, toGeoJSON } from '@/map/procedural/bake'
 import { distanceKm } from '@/world/coords'
 import type { RouteResult, RouteStep } from './index'
 
 type Rank = 'highway' | 'road' | 'trail'
-interface RoadProps { id: string; name?: string | null; rank: Rank; from?: string; to?: string }
+interface RoadProps { id: string; name?: string | null; rank: Rank; from?: string; to?: string; city?: boolean }
 interface Line { props: RoadProps; coords: Position[] }
 /** A point on a road: line index, segment index, position along the segment (0–1) and the point itself. */
 interface OnRoad { line: number; seg: number; t: number; p: Position }
@@ -18,6 +20,10 @@ export interface Endpoint { at: Position; step: string }
 
 /** A road end closer than this to another road is joined to it (≈ 1.2 km). */
 const JOIN_DEG = 0.0003
+/** City streets are drawn to meet exactly; this only covers the baked files' rounding to the metre. */
+const CITY_JOIN_DEG = 0.00002
+/** Generated city line classes that are streets (the rest, e.g. walls, are not). */
+const CITY_STREETS = new Set(['l-avenue', 'l-street', 'street', 'minor'])
 /** Steps shorter than this are not listed (they still count in the totals). */
 const MIN_STEP_KM = 0.5
 
@@ -31,10 +37,10 @@ const GROUND: Record<Rank, Ground> = { highway: 'road', road: 'road', trail: 'pa
 const EFFORT: Record<Rank, number> = { highway: speeds.open / speeds.road, road: speeds.open / speeds.road, trail: speeds.open / speeds.path }
 const RANK_LABEL: Record<Rank, string> = { highway: 'Highway', road: 'Road', trail: 'Trail' }
 
-function nearestOn(lines: Line[], p: Position, skip = -1): (OnRoad & { d: number }) | null {
+function nearestOn(lines: Line[], p: Position, skip = -1, only?: (l: Line) => boolean): (OnRoad & { d: number }) | null {
   let best: (OnRoad & { d: number }) | null = null
   lines.forEach((l, li) => {
-    if (li === skip) return
+    if (li === skip || (only && !only(l))) return
     for (let s = 0; s < l.coords.length - 1; s++) {
       const a = l.coords[s], b = l.coords[s + 1]
       const dx = b[0] - a[0], dy = b[1] - a[1], len2 = dx * dx + dy * dy
@@ -67,10 +73,30 @@ function junctionLines(): Line[] {
   if (joined) return joined
   // rumored paths (rank 'rumored') are only drawn, never routed along
   const lines: Line[] = (layers.roads.features as Feature<LineString>[]).filter((f) => f.properties?.rank in GROUND).map((f) => ({ props: f.properties as RoadProps, coords: [...f.geometry.coordinates] }))
+  for (const [id, city] of Object.entries(baked))
+    toGeoJSON(city).lines.features.forEach((f, i) => {
+      if (CITY_STREETS.has(f.properties?.class)) lines.push({ props: { id: `${id}-${i}`, name: 'City streets', rank: 'road', city: true }, coords: f.geometry.coordinates })
+    })
   const splits: OnRoad[] = []
   lines.forEach((l, li) => {
     for (const end of [0, l.coords.length - 1]) {
-      const n = nearestOn(lines, l.coords[end], li)
+      // a road's end joins the nearest road within reach; a city street's only where it meets one, and the roads
+      // outside never join onto a city street (they would be pulled to any street within a km)
+      if (l.props.city) {
+        // a street can end where several meet, or where it crosses a main road (its other half ends there too):
+        // join every road it touches
+        lines.forEach((o, oi) => {
+          const at = l.coords[end]
+          const n = oi !== li && nearestOn([o], at)
+          if (!n || n.d >= CITY_JOIN_DEG) return
+          n.line = oi
+          // onto the other road's own vertex, or a new vertex on it exactly at the street's end (so both share a node)
+          if (n.t <= 0 || n.t >= 1) l.coords[end] = n.p
+          else splits.push({ ...n, p: at })
+        })
+        continue
+      }
+      const n = nearestOn(lines, l.coords[end], li, (o) => !o.props.city)
       if (n && n.d < JOIN_DEG) {
         l.coords[end] = n.p
         splits.push(n)
@@ -155,15 +181,21 @@ export function routeOnRoads(starts: Endpoint[], ends: Endpoint[], nameOf: (ref:
       const breakdown: Record<Ground, number> = { road: 0, path: 0, open: offA + offB }
       const steps: RouteStep[] = []
       if (offA > MIN_STEP_KM) steps.push({ text: a.step, km: offA })
+      const named: RouteStep[] = []
       for (const r of runs) {
         const p = lines[r.line].props
         breakdown[GROUND[p.rank]] += r.km
-        if (r.km < MIN_STEP_KM) continue // e.g. the first metres of a road that starts at the destination
         const towards = nameOf((r.dir === 1 ? p.to : p.from) ?? '')
         const text = `${p.name ?? RANK_LABEL[p.rank]}${towards ? ` towards ${towards}` : ''}`
+        const last = named[named.length - 1]
+        if (last?.text === text) last.km += r.km // e.g. many city streets in a row
+        else named.push({ text, km: r.km })
+      }
+      for (const st of named) {
+        if (st.km < MIN_STEP_KM) continue // e.g. the first metres of a road that starts at the destination
         const last = steps[steps.length - 1]
-        if (last?.text === text) last.km += r.km // e.g. a trail, then a shortcut, then the trail again
-        else steps.push({ text, km: r.km })
+        if (last?.text === st.text) last.km += st.km // e.g. a trail, then a shortcut, then the trail again
+        else steps.push(st)
       }
       if (offB > MIN_STEP_KM) steps.push({ text: b.step, km: offB })
 

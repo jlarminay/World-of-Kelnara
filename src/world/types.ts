@@ -64,4 +64,21 @@ export interface Settlement {
   arteries: number
   /** Names given to the arteries, clockwise from north. Missing ones are generated. */
   arteryNames?: string[]
+  /** Large-city layout (src/map/procedural/districts.ts) instead of the radius one: the area (areas.geojson)
+   * the city fills. With it, radiusKm only sets when the city is generated, and farmland/old town are unused. */
+  boundary?: string
+  /** For the large-city layout: each district (an area id) and how it is cut up, in km. slum: small, ragged,
+   * irregular buildings and meandering streets instead of a block grid. */
+  districts?: { area: string; wardKm: number; blockKm: number; streetKm: number; laneKm: number; green: number; slum?: boolean }[]
+  /** For the large-city layout: main streets drawn by hand, [lng, lat] polylines. Blocks line up with them. */
+  streets?: number[][][]
+  /** For the large-city layout: places that get grounds of their own, an ellipse of km by kmY (default km).
+   * keep: draw a castle keep in the middle. */
+  landmarks?: { place: string; km: number; kmY?: number; keep?: boolean }[]
+  /** For the large-city layout: gardens around a place, out to km: plots of about plotKm with narrow paths,
+   * a share of them buildings. */
+  gardens?: { place: string; km: number; plotKm: number; buildings: number }
+  /** For the large-city layout: the city wall (an areas.geojson line) and the road just inside it, roadKm in
+   * from the wall, with no blocks within clearKm of the wall. */
+  wall?: { line: string; roadKm: number; clearKm: number }
 }

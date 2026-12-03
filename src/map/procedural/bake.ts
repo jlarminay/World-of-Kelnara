@@ -11,6 +11,7 @@ import type { Feature, FeatureCollection, LineString, Polygon, Position } from '
 import type { Settlement } from '@/world/types'
 import { KM_PER_DEG } from '@/world/coords'
 import { generateCity, type LocalCity, type Props, type V } from './city'
+import { generateDistrictCity } from './districts'
 import { terrain } from '../terrain'
 
 interface Group { props: Props; items: number[][] }
@@ -47,7 +48,7 @@ function encode(list: { props: Props; pts: V[] }[]): Group[] {
 }
 
 export function bake(s: Settlement, center: Position): BakedCity {
-  const city: LocalCity = generateCity(s, center, terrain)
+  const city: LocalCity = s.boundary ? generateDistrictCity(s, center) : generateCity(s, center, terrain)
   return {
     format: 1,
     source: { settlement: s, center },
