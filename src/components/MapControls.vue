@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import { Plus, Minus, LocateFixed } from "lucide-vue-next";
-import { mapRef, SHEET_MIN_PX, store } from "@/state/store";
+import { BASE_LAYERS, mapRef, SHEET_MIN_PX, store, type BaseLayer } from "@/state/store";
 import { kmPerPixel, zoomToLevel } from "@/world/coords";
 import { world } from "@/world/data";
 import { flyToHere } from "@/map/controller";
@@ -21,8 +21,14 @@ const scale = computed(() => {
 });
 const zoomBy = (d: number) =>
   mapRef.value?.easeTo({ zoom: mapRef.value.getZoom() + d, duration: 250 });
-const toggle = () =>
-  (store.baseLayer = store.baseLayer === "map" ? "original" : "map");
+/** The switcher shows (and changes to) the next look: Map → Watercolour → Drawing → Map. */
+const next = computed(() => BASE_LAYERS[(BASE_LAYERS.findIndex((l) => l.id === store.baseLayer) + 1) % BASE_LAYERS.length]);
+const PREVIEW: Record<BaseLayer, string> = {
+  map: "linear-gradient(160deg,#f3f2ee 30%,#cbe6c3 55%,#aadaff 75%)",
+  watercolor: "radial-gradient(circle at 30% 35%,#c9dbb0 0 22%,transparent 40%),radial-gradient(circle at 75% 80%,#9cc3dc 0 30%,transparent 55%),#f3ead6",
+  original: "linear-gradient(160deg,#fff 40%,#2b4a9b 60%,#fff 70%)",
+};
+const toggle = () => (store.baseLayer = next.value.id);
 </script>
 
 <template>
@@ -35,16 +41,11 @@ const toggle = () =>
         ? 'left-6 max-sm:left-3'
         : 'left-[464px]'
     "
-    :style="{
-      background:
-        store.baseLayer === 'map'
-          ? 'linear-gradient(160deg,#f3f2ee 30%,#cbe6c3 55%,#aadaff 75%)'
-          : 'linear-gradient(160deg,#fff 40%,#2b4a9b 60%,#fff 70%)',
-    }"
+    :style="{ background: PREVIEW[next.id] }"
     @click="toggle"
   >
     <span class="flex items-center gap-1 rounded bg-black/45 px-1.5 py-0.5">
-      {{ store.baseLayer === "map" ? "Drawing" : "Map" }}
+      {{ next.label }}
     </span>
   </button>
 

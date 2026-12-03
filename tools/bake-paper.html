@@ -1,0 +1,26 @@
+<!doctype html>
+<!-- Bakes tools/watercolor-paper.svg into data/generated/watercolor-paper.webp, the paper under the watercolour map
+     style (src/map/watercolor.ts). The browser draws SVG filters well, so no image tools are needed:
+     run `npm start`, open http://localhost:5173/tools/bake-paper.html, and save the download into data/generated/.
+     Takes a few seconds. -->
+<meta charset="utf-8">
+<title>Bake watercolour paper</title>
+<body style="font: 14px sans-serif; padding: 24px">
+<p id="status">Rendering…</p>
+<script type="module">
+  const SIZE = 4096
+  const QUALITY = 0.82
+  const svg = await (await fetch('./watercolor-paper.svg')).text()
+  const img = new Image()
+  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg)
+  await img.decode()
+  const canvas = new OffscreenCanvas(SIZE, SIZE)
+  canvas.getContext('2d').drawImage(img, 0, 0, SIZE, SIZE)
+  const blob = await canvas.convertToBlob({ type: 'image/webp', quality: QUALITY })
+  const a = document.createElement('a')
+  a.href = URL.createObjectURL(blob)
+  a.download = 'watercolor-paper.webp'
+  a.textContent = `Download watercolor-paper.webp (${(blob.size / 1e6).toFixed(1)} MB)`
+  document.getElementById('status').replaceChildren('Done. Save this into data/generated/: ', a)
+  window.baked = blob // for scripted runs
+</script>

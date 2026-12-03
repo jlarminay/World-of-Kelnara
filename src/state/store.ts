@@ -4,6 +4,7 @@ import type { Place, Places, Settlement } from '@/world/types'
 import { placesData, settlementData, type LayerName } from '@/world/data'
 import type { RouteResult } from '@/routing'
 import { HERE } from '@/world/party'
+import { FEATURES } from '@/features'
 
 export type Selection = { type: 'place'; id: string } | { type: 'feature'; layer: LayerName; id: string } | { type: 'session'; n: number } | { type: 'member'; id: string } | { type: 'lore'; id: string }
 export type Panel = 'none' | 'menu' | 'results' | 'details' | 'directions' | 'sessions' | 'party' | 'glossary' | 'people'
@@ -15,7 +16,7 @@ export const store = reactive({
   selection: null as Selection | null,
   panel: 'none' as Panel,
   query: '',
-  baseLayer: 'map' as 'map' | 'original',
+  baseLayer: 'map' as BaseLayer,
   /** Opacity of the original drawing when shown. */
   drawingOpacity: 1,
   zoom: 8,
@@ -50,6 +51,14 @@ export const store = reactive({
 })
 
 export type Sheet = 'min' | 'peek' | 'full'
+/** The look of the map: the normal Google-like one, watercolour (src/map/watercolor.ts), or the original drawing. */
+export type BaseLayer = 'map' | 'watercolor' | 'original'
+/** The looks offered in the layer button and the menu (watercolour only while FEATURES.watercolor is on). */
+export const BASE_LAYERS: { id: BaseLayer; label: string }[] = [
+  { id: 'map', label: 'Map' },
+  ...(FEATURES.watercolor ? [{ id: 'watercolor' as const, label: 'Watercolour' }] : []),
+  { id: 'original', label: 'Drawing' },
+]
 
 const phone = window.matchMedia('(max-width: 640px)')
 store.mobile = phone.matches

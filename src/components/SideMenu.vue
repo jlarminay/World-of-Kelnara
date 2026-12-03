@@ -4,7 +4,7 @@ import { ref } from 'vue'
 import { ChevronDown, Ruler, Layers, Footprints, Download, Share, Earth, ScrollText, UsersRound, Scale, Github, BookA, UserRound, Network } from 'lucide-vue-next'
 import { canInstall, install, promptInstall } from '@/state/install'
 import { CHIPS } from '@/search'
-import { store } from '@/state/store'
+import { BASE_LAYERS, store } from '@/state/store'
 import { startMeasure } from '@/map/measure'
 import { openCompare } from '@/map/compare'
 import { world } from '@/world/data'
@@ -92,11 +92,13 @@ function compare() {
       <button class="flex w-full items-center justify-between px-6 py-2 text-sm font-medium" @click="toggle('map')">
         Map <ChevronDown class="size-4 text-muted-foreground transition-transform" :class="open.map ? 'rotate-180' : ''" />
       </button>
-      <label v-if="open.map" class="flex cursor-pointer items-center gap-4 px-6 py-2.5 text-sm hover:bg-black/5">
-        <Layers class="size-5 text-muted-foreground" />
-        <span class="flex-1">Show original drawing</span>
-        <input type="checkbox" class="accent-primary" :checked="store.baseLayer === 'original'" @change="store.baseLayer = ($event.target as HTMLInputElement).checked ? 'original' : 'map'">
-      </label>
+      <template v-if="open.map">
+        <label v-for="l in BASE_LAYERS" :key="l.id" class="flex cursor-pointer items-center gap-4 px-6 py-2.5 text-sm hover:bg-black/5">
+          <Layers class="size-5 text-muted-foreground" />
+          <span class="flex-1">{{ l.label }}</span>
+          <input type="radio" name="base-layer" class="accent-primary" :checked="store.baseLayer === l.id" @change="store.baseLayer = l.id">
+        </label>
+      </template>
     </section>
 
     <section class="py-2">

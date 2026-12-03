@@ -125,6 +125,7 @@ Removed in Nov 2026; all edits are made directly in `data/`. A future "dev overl
 - [ ] Sea routes between ports; a travel calendar ("arrive on day 23 of Harvestmoon").
 - [ ] Terrain hillshade; Roboto glyphs; curved province labels.
 - [ ] Hero images in the details panel.
+- [ ] **Watercolour map style** (hidden prototype: turn on `FEATURES.watercolor` in `src/features.ts` to get it in the layer button and the menu). `src/map/watercolor.ts` restyles the normal map in place: a paper sheet under the whole map (`data/generated/watercolor-paper.webp`, baked from `tools/watercolor-paper.svg` with `tools/bake-paper.html`, since rendering the SVG live froze the page for 3+ s), see-through washes over it, darker pigment along wash edges, ink roads and labels. When turning it on, also remove the `globIgnores` line in `vite.config.ts` so the paper is cached for offline use. Still to do: city zooms (streets and buildings keep the normal colours), a hand-lettered label font, some pigment variation within washes (they are flat colour; the texture is all the paper's), and the paper getting soft and coarse when zoomed right in (one 4096 px image for the whole world; tiles per zoom would fix it). Earlier tries, for reference: fill patterns (shifted at every zoom step because they are tied to the screen) and a texture generated per tile at runtime (looked dirty, and cost CPU).
 - [ ] Accessibility: focus rings, aria labels, keyboard map panning.
 
 ### Phase 5: Campaign features

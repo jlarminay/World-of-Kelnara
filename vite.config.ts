@@ -35,6 +35,9 @@ export default defineConfig({
       manifest: false,
       workbox: {
         globPatterns: ['**/*.{html,js,mjs,css,woff2,pbf,png,svg,webp,webmanifest}'],
+        // the watercolour paper (1.5 MB) is left out while the style is hidden (FEATURES.watercolor); remove this
+        // line when it is turned on, so it works offline
+        globIgnores: ['**/watercolor-paper-*.webp'],
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
         cleanupOutdatedCaches: true,
         skipWaiting: true, // a new version takes over as soon as it is downloaded

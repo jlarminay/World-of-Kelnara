@@ -14,6 +14,7 @@ import { setupMeasure } from './measure'
 import { setupRouteEdit } from './routeEdit'
 import { setupCompare } from './compare'
 import { setupJourney } from './journey'
+import { setupWatercolor } from './watercolor'
 import { settlementRadiusDeg } from './procedural/city'
 import { bake, baked, bakeKey, toGeoJSON, type CityGeometry } from './procedural/bake'
 import { layers, type LayerName } from '@/world/data'
@@ -142,6 +143,7 @@ export async function createMap(container: HTMLElement) {
   setupRouteEdit(map)
   setupCompare(map)
   setupJourney(map)
+  setupWatercolor(map)
   // right-click menu
   map.on('contextmenu', (e) => {
     e.preventDefault()
